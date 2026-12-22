@@ -161,6 +161,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: release-apk
+      - name: Server kit
+        # Unpack on the server and run `bash setup.sh`: no sources needed (docs/DEPLOY.md)
+        run: python3 tools/make_server_kit.py --out . --version "$VERSION"
       - name: Create the release
         run: |
           prev=$(git tag --list 'v*' --sort=-v:refname | head -1)
@@ -168,12 +171,13 @@ jobs:
             echo "Daymark ${VERSION}"
             echo
             echo "- Android: \`${{ needs.android.outputs.apk }}\` (installs over the previous version)"
+            echo "- Server kit: \`daymark-server-${VERSION}.tar.gz\` (unpack, run \`bash setup.sh\`; http://<public IP>:8083)"
             echo "- Server image: \`ghcr.io/${{ needs.meta.outputs.owner }}/daymark-server:${VERSION}\` (also \`:latest\`)"
             echo
             echo "Changes:"
             if [ -n "$prev" ]; then git log --no-merges --format='- %s' "$prev"..HEAD; else git log --no-merges --format='- %s' -20; fi
           } > notes.md
-          gh release create "v${VERSION}" daymark-*.apk daymark-*.apk.sha256 \
+          gh release create "v${VERSION}" daymark-*.apk daymark-*.apk.sha256 "daymark-server-${VERSION}.tar.gz" \
             --target "$GITHUB_SHA" --title "Daymark ${VERSION}" --notes-file notes.md --latest
 
   deploy:

@@ -24,7 +24,7 @@
 | `app/.../data/sync`, `platform/sync` | сокеты, AES-GCM | Синхронизация по Wi-Fi (ADR-030, ADR-033) и слияние данных `SyncMerger` |
 | `app/.../data/cloud`, `platform/cloud`, `ui/sync/CloudSyncScreen.kt` | HttpURLConnection, AES-GCM | Облачная синхронизация (ADR-044): ссылка, шифрование, транспорт, движок, координатор, экран |
 | `server/` | Go 1.22, только стандартная библиотека | Сервер синхронизации: аккаунты, зашифрованный снимок, CAS по ревизии. Тесты: `cd server && go test -race ./...` |
-| `deploy/server/` | Docker Compose, nginx + certbot (`gateway.sh`) | Установка на сервер: `setup.sh`, `docker-compose.yml`, контейнер `updater` |
+| `deploy/kit/`, `tools/make_server_kit.py` | Docker Compose, bash | Комплект сервера (ADR-045): `setup.sh`, `docker-compose.yml`, `README.txt`; скрипт собирает `daymark-server-<версия>.tar.gz`, он же уходит в GitHub Release |
 | `.github/workflows/` | GitHub Actions | `android.yml`, `server.yml`, `release.yml` |
 
 ## Команды
@@ -45,15 +45,15 @@ Docker на ноутбуке владельца не установлен: об�
 ## Известные грабли
 
 - Compose подставляет переменные во всех сервисах, даже в выключенных профилях: `${VAR:?}` в необязательном сервисе ломает запуск.
-- На одном сервере живут несколько проектов: порты не пересекать (Finance 8080/8444, Daymark 8081/8445). `deploy/server/gateway.sh` одинаков с finance-controller, менять в обоих.
-- `.env.example` должен быть в git (`!.env.example` в `.gitignore`).
+- На одном сервере живут несколько проектов: порты не пересекать (Finance 8084, Daymark 8083), без TLS-шлюза и порта 80. `setup.sh` и комплект устроены одинаково с finance-controller (и yearbook): менять согласованно.
+- Установка — «распаковать и `bash setup.sh`» без аргументов и вопросов; скрипт обязан переживать повторный запуск и старый `.env` (PUBLIC_HOST, BIND_ADDRESS=127.0.0.1, TRUST_PROXY, REGISTRATION_KEY) и удалять `~/edge-gateway`. Пакет GHCR должен быть публичным: токен скрипт не спрашивает.
+- Ключа регистрации и `TRUST_PROXY` нет намеренно (ADR-045): `X-Forwarded-For` сервер игнорирует, иначе лимиты обходятся одним заголовком.
 
 - Облачный движок опирается на то, что `SyncMerger.merge` не зависит от порядка и повторяем. Менять слияние — только с тестами на сходимость двух устройств (`SyncMergerTest`, `CloudSyncEngineTest`).
-- Android блокирует `http://` по умолчанию; `network_security_config.xml` разрешает его глобально, а запрет для не-локальных адресов — в `CloudLink.normalizeServer`. Не ослаблять эту проверку.
+- Android блокирует `http://` по умолчанию; `network_security_config.xml` разрешает его глобально, `CloudLink.normalizeServer` принимает http для любого адреса, адрес без схемы = http (ADR-045, решение владельца: токен идёт открытым текстом). Предупреждение об этом на экране синхронизации не убирать.
 - Изменения данных, которые делает сама синхронизация, тоже вызывают `onDataChanged`: `CloudSyncCoordinator.onLocalChange` их игнорирует (`syncing`), иначе синхронизации зациклятся.
 - Ключ подписи APK один (ADR-043). Без секрета `DEBUG_KEYSTORE_BASE64` или кэша Actions `release.yml` намеренно падает, а не подписывает случайным ключом.
-- GHCR создаёт пакет приватным; один раз сделать его публичным или дать серверу токен `read:packages` (docs/DEPLOY.md).
-- Сервер за обратным прокси без `TRUST_PROXY=true` видит один адрес для всех и считает лимиты по нему.
+- GHCR создаёт пакет приватным; один раз сделать его публичным (docs/DEPLOY.md), иначе `setup.sh` не скачает образ.
 
 ## Инженерные правила проекта (исходные)
 

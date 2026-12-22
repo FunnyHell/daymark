@@ -1263,8 +1263,8 @@ Routines consist of steps ("brush teeth ×2, shower"), and some lists are weekly
 - Accounts have no e-mail or password. Creating one returns an account id and a random token (stored as a SHA-256 hash). A device joins with a **sync link** (`daymark-sync://v1?server=…&id=…&token=…&key=…`) that the user copies from a device that is already connected; it contains the key, so the UI warns about it and the app never logs it.
 - A round is download → `SyncRepository.applyRemote` (the order-independent merge) → upload with `If-Match: "<revision>"` (compare-and-swap). A 412 starts the round again (at most 5 times), so a second device's upload is merged, never overwritten. Because the merge is repeatable and order-independent, running it often is safe.
 - Triggers: manual, 20 s after a local change (debounced, ignoring the changes a sync itself makes), app start/foreground when stale or after an error, WorkManager every 6 h with a network. A failed sync is not retried in a loop.
-- Transport security: https for any address; plain http only for local-network addresses (checked in `CloudLink.normalizeServer`), because Android's cleartext switch is global (`network_security_config.xml` allows it, the app enforces the narrower rule). Redirects are not followed.
-- Server protection: constant-time token check, per-address limits for failed logins (20 / 15 min) and registrations (5 / h), `REGISTRATION_KEY`, `MAX_ACCOUNTS`, `MAX_SNAPSHOT_BYTES`.
+- Transport security: *(changed by ADR-045: plain http to any address, no registration key)*. Redirects are not followed.
+- Server protection: constant-time token check, per-address limits for failed logins (20 / 15 min) and registrations (5 / h), `MAX_ACCOUNTS`, `MAX_SNAPSHOT_BYTES`.
 - Delivery: GitHub Actions on every push to the main branch tests and publishes `ghcr.io/<owner>/daymark-server`; an `updater` container on the server pulls `latest` every 5 minutes (the pattern of the other projects). The same run builds and releases the APK (docs/DEPLOY.md).
 
 **Consequences.**
@@ -1278,3 +1278,22 @@ Routines consist of steps ("brush teeth ×2, shower"), and some lists are weekly
 #### Date
 
 2026-12-22
+
+---
+
+## ADR-045 — Sync over plain HTTP on a public IP, no certificates, no registration key
+
+**Status:** Accepted (2026-12-22). Changes the transport and registration rules of ADR-044.
+
+**Context.** ADR-044 expected HTTPS (an nginx + certbot gateway shared by the owner's servers) and a registration key. In practice the gateway was fragile: it needed port 80 open all the time (a six-day certificate on a bare IP), clashed with other web servers on the machine and made installation a multi-step job. The owner decided that cloud sync works over `http://<public IP>:<port>` and accepted the risk of tokens crossing the network in clear text.
+
+**Decision.**
+- The server kit (`deploy/kit`, built by `tools/make_server_kit.py`, attached to every GitHub Release) has no TLS components: `docker-compose.yml` (server + updater), `setup.sh`, `.env`, `README.txt`. The whole installation is "unpack, `bash setup.sh`" with no arguments or questions; it installs Docker if missing, converts an older `.env`, removes `~/edge-gateway` and prints the address `http://<public IP>:8083` and the port to forward. Port 80 is not used; the bind address is `0.0.0.0`.
+- `CloudLink.normalizeServer` accepts `http://` for any host; an address without a scheme means `http://`. The sync screen shows a short warning that the connection is not encrypted (while the typed address is not https, and on the connected card for an http server).
+- The registration key is removed everywhere (`REGISTRATION_KEY`, `X-Registration-Key`, the field in the app, strings, `registrationKeyRequired` in `/v1/info`). Account creation is limited by `MAX_ACCOUNTS` and 5 registrations per hour per address.
+- `TRUST_PROXY` is removed: the server is reached directly, so `X-Forwarded-For` is ignored (otherwise a client could dodge the rate limits by sending it). A test covers this.
+
+**Consequences.**
+- The access token (not the data, which is AES-256-GCM encrypted on the phone) can be read by anyone on the path, and anyone who learns the address can create accounts up to `MAX_ACCOUNTS`. An eavesdropper with the token can download or delete the encrypted snapshot, not read it.
+- https addresses still work (for example behind someone's own reverse proxy), but the project ships no TLS setup.
+- The updater no longer mounts a ghcr.io login: the `daymark-server` package must be public.

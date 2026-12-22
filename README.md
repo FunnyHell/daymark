@@ -60,7 +60,7 @@ Daymark records what you enter and reminds you at the times you choose. It does 
 - Medication adherence counts (taken/skipped/missed) for 7 and 30 days and a full event log.
 
 **Cloud sync (your own server)**
-- Run the server once (docs/DEPLOY.md: `deploy/server`, one script, a Docker image that updates itself from this repository). Then Settings → Cloud sync: enter the server address (and the registration key) and tap Create. On the other device open the same screen on the first one, Share link, and paste it on the second under "Already have an account?".
+- Run the server once (docs/DEPLOY.md: unpack the kit from the GitHub Release and run `bash setup.sh`, a Docker image that updates itself from this repository). Then Settings → Cloud sync: enter the server address (`http://<public IP>:8083`, as printed by the server's setup; an address without a scheme means http) and tap Create. The connection is not encrypted, the app warns about it; your data still is. On the other device open the same screen on the first one, Share link, and paste it on the second under "Already have an account?".
 - Data is merged the same way as Wi-Fi sync, so a dose taken on two devices counts once. Sync runs on the button, shortly after changes, when the app opens and a few times a day in the background.
 - The link contains the key to your data: send it only to your own devices. Without any link the cloud copy cannot be read, not even by the server's owner.
 

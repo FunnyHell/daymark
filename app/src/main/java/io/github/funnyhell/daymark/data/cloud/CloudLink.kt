@@ -1,6 +1,5 @@
 package io.github.funnyhell.daymark.data.cloud
 
-import java.net.InetAddress
 import java.net.URI
 import java.net.URLDecoder
 import java.net.URLEncoder
@@ -43,37 +42,23 @@ class CloudLink(val server: String, val accountId: String, val token: String, va
         }
 
         /**
-         * Turns what the user typed into a server base URL (`https://host[:port]`, no path), or null.
-         * Without a scheme https is assumed. Plain http is accepted only for addresses on the local network, because
-         * the token travels in the clear (the data itself is encrypted either way).
+         * Turns what the user typed into a server base URL (`http[s]://host[:port]`, no path), or null.
+         * Without a scheme plain http is assumed: the owner's servers run on http://<public IP>:<port> without a
+         * certificate (ADR-045). The token then travels in the clear; the data itself is encrypted either way.
          */
         fun normalizeServer(input: String): String? {
             var text = input.trim()
             if (text.isEmpty() || text.endsWith("://")) return null
             text = text.trimEnd('/')
-            if (!text.contains("://")) text = "https://$text"
+            if (!text.contains("://")) text = "http://$text"
             val uri = runCatching { URI(text) }.getOrNull() ?: return null
             val scheme = uri.scheme?.lowercase() ?: return null
             val host = uri.host?.lowercase() ?: return null
             if (scheme != "https" && scheme != "http") return null
             if (uri.userInfo != null || !(uri.path.isNullOrEmpty()) || uri.query != null || uri.fragment != null) return null
-            if (scheme == "http" && !isLocalHost(host)) return null
             val port = if (uri.port == -1) "" else ":${uri.port}"
-            val shownHost = if (host.contains(':')) "[$host]" else host
+            val shownHost = if (host.contains(':') && !host.startsWith("[")) "[$host]" else host
             return "$scheme://$shownHost$port"
-        }
-
-        /** Loopback, private ranges, link-local, CGNAT/Tailscale (100.64/10), `localhost`, `*.local` and bare host names. */
-        fun isLocalHost(host: String): Boolean {
-            val h = host.removePrefix("[").removeSuffix("]").lowercase()
-            if (h == "localhost" || h.endsWith(".local") || !h.contains('.') && !h.contains(':')) return true
-            val literal = Regex("(\\d{1,3}\\.){3}\\d{1,3}").matches(h) || h.contains(':')
-            if (!literal) return false
-            val address = runCatching { InetAddress.getByName(h) }.getOrNull() ?: return false
-            if (address.isLoopbackAddress || address.isSiteLocalAddress || address.isLinkLocalAddress) return true
-            val b = address.address
-            if (b.size == 4 && (b[0].toInt() and 0xff) == 100 && (b[1].toInt() and 0xC0) == 64) return true
-            return b.size == 16 && (b[0].toInt() and 0xfe) == 0xfc // fc00::/7 unique local
         }
     }
 }

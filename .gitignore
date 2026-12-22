@@ -39,8 +39,9 @@ Thumbs.db
 local-test-data/
 private-exports/
 *.backup
-# Server deployment: real settings, accounts and certificates never go to git
-deploy/server/.env
-deploy/server/data/
-deploy/server/caddy-data/
+# Server kit: the real .env and accounts never go to git
+deploy/kit/.env
+deploy/kit/data/
+dist/
 server/data/
+!.env.example

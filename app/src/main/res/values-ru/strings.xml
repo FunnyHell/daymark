@@ -721,8 +721,8 @@
     <string name="cloud_intro">Синхронизирует устройства через сервер, который вы запускаете сами. Данные шифруются на телефоне до отправки: на сервере лежит только нечитаемая копия.</string>
     <string name="cloud_create">Новый аккаунт</string>
     <string name="cloud_create_hint">Введите адрес вашего сервера Daymark. Аккаунт и новый ключ шифрования создаются на этом телефоне.</string>
+    <string name="cloud_http_warning">Соединение не шифруется (http): токен доступа идёт открытым текстом. Сами данные остаются зашифрованными.</string>
     <string name="cloud_server">Адрес сервера</string>
-    <string name="cloud_registration_key">Ключ регистрации (если сервер просит)</string>
     <string name="cloud_create_button">Создать и синхронизировать</string>
     <string name="cloud_join">Уже есть аккаунт?</string>
     <string name="cloud_join_hint">На другом устройстве откройте «Облачная синхронизация», поделитесь ссылкой и вставьте её сюда.</string>
@@ -742,10 +742,9 @@
     <string name="cloud_delete_title">Удалить копию в облаке?</string>
     <string name="cloud_delete_body">Аккаунт и его данные будут удалены с сервера, это устройство отключится. Остальные устройства перестанут синхронизироваться. Данные на телефонах останутся.</string>
     <string name="cloud_error_network">Не удаётся связаться с сервером. Проверьте адрес и подключение.</string>
-    <string name="cloud_error_invalid_server">Такой адрес не подходит. Используйте https://… (http — только внутри своей сети).</string>
+    <string name="cloud_error_invalid_server">Такой адрес не подходит. Укажите хост:порт или http(s)://хост:порт.</string>
     <string name="cloud_error_not_daymark">Адрес отвечает, но это не сервер Daymark этой версии.</string>
     <string name="cloud_error_unauthorized">Сервер не принимает этот аккаунт. Возможно, он удалён: подключитесь заново по новой ссылке.</string>
-    <string name="cloud_error_registration">Серверу нужен ключ регистрации, он не указан или неверный.</string>
     <string name="cloud_error_full">Сервер больше не принимает новые аккаунты.</string>
     <string name="cloud_error_rate">Слишком много попыток. Попробуйте позже.</string>
     <string name="cloud_error_too_large">Данных больше, чем принимает сервер.</string>

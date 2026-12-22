@@ -64,11 +64,11 @@ class CloudSyncCoordinator(
     val state = store.state
 
     /** Creates a new account on [server] with a fresh encryption key, stores the link and runs the first sync. */
-    suspend fun createAccount(serverInput: String, registrationKey: String?) {
+    suspend fun createAccount(serverInput: String) {
         val server = CloudLink.normalizeServer(serverInput)
             ?: throw CloudException(CloudException.Reason.INVALID_SERVER, "Not a usable server address")
         transport.info(server) // fails early with NOT_DAYMARK / NETWORK before an account is created
-        val registration = transport.register(server, registrationKey)
+        val registration = transport.register(server)
         connect(CloudLink(server, registration.accountId, registration.token, CloudCrypto.newKey()))
     }
 

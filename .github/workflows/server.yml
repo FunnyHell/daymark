@@ -1,4 +1,4 @@
-# Checks of the sync server on every branch and pull request: tests and a Docker build (not published).
+# Checks of the sync server on every branch and pull request: tests, a Docker build (not published) and the server kit.
 # Publishing happens in release.yml, only from the main branch.
 name: server
 
@@ -49,11 +49,38 @@ jobs:
           cache-to: type=gha,mode=max,scope=server
       - name: Smoke test the container
         run: |
-          docker run -d --name ds -p 8080:8080 -e REGISTRATION_KEY=ci daymark-server:ci
+          docker run -d --name ds -p 8080:8080 daymark-server:ci
           for i in $(seq 1 20); do curl -fsS localhost:8080/healthz && break; sleep 1; done
           curl -fsS localhost:8080/v1/info
-          code=$(curl -s -o account.json -w '%{http_code}' -X POST -H 'X-Registration-Key: ci' localhost:8080/v1/accounts)
+          code=$(curl -s -o account.json -w '%{http_code}' -X POST localhost:8080/v1/accounts)
           [ "$code" = 201 ] || { docker logs ds; exit 1; }
-          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8080/v1/accounts)
-          [ "$code" = 403 ] || { echo "registration without a key must be refused, got $code"; exit 1; }
           docker logs ds
+
+  kit:
+    # The kit that goes to the server: shellcheck, the archive, and a real installation with the image built above.
+    needs: image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck deploy/kit/setup.sh
+      - name: Build the kit
+        run: |
+          python3 tools/make_server_kit.py --out dist --version ci
+          tar tzf dist/daymark-server-ci.tar.gz
+          for f in setup.sh docker-compose.yml .env README.txt; do tar tzf dist/daymark-server-ci.tar.gz | grep -qx "daymark-server/$f"; done
+      - name: Install from the archive (setup.sh, twice, with an old .env)
+        run: |
+          docker build -t ghcr.io/funnyhell/daymark-server:ci server
+          mkdir run && tar xzf dist/daymark-server-ci.tar.gz -C run && cd run/daymark-server
+          # an .env from the HTTPS era must be converted
+          printf 'GH_OWNER=funnyhell\nDAYMARK_TAG=ci\nREGISTRATION_KEY=old\nPUBLIC_HOST=203.0.113.1\nHTTPS_PORT=8445\nBIND_ADDRESS=127.0.0.1\nTRUST_PROXY=true\nPORT=8081\n' > .env
+          bash setup.sh
+          grep -E '^(REGISTRATION_KEY|PUBLIC_HOST|HTTPS_PORT|TRUST_PROXY)=' .env && exit 1
+          grep -qx 'PORT=8083' .env && grep -qx 'BIND_ADDRESS=0.0.0.0' .env
+          curl -fsS http://127.0.0.1:8083/healthz; echo
+          curl -fsS http://127.0.0.1:8083/v1/info; echo
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8083/v1/accounts)
+          [ "$code" = 201 ] || { docker compose logs daymark; exit 1; }
+          bash setup.sh   # a second run changes nothing and keeps the data
+          test -n "$(ls data)"
+          docker compose down -v

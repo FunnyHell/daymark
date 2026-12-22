@@ -44,10 +44,8 @@ func main() {
 		os.Exit(1)
 	}
 	srv := api.New(api.Config{
-		Version:         version,
-		RegistrationKey: os.Getenv("REGISTRATION_KEY"),
-		MaxBytes:        envInt("MAX_SNAPSHOT_BYTES", 32<<20),
-		TrustProxy:      env("TRUST_PROXY", "false") == "true",
+		Version:  version,
+		MaxBytes: envInt("MAX_SNAPSHOT_BYTES", 32<<20),
 	}, st, log)
 	httpServer := &http.Server{
 		Addr:              env("LISTEN", ":8080"),
@@ -56,9 +54,6 @@ func main() {
 		ReadTimeout:       2 * time.Minute,
 		WriteTimeout:      2 * time.Minute,
 		IdleTimeout:       2 * time.Minute,
-	}
-	if os.Getenv("REGISTRATION_KEY") == "" {
-		log.Warn("REGISTRATION_KEY is not set: anyone who reaches this server can create an account (limited by MAX_ACCOUNTS)")
 	}
 	log.Info("daymark-server starting", "version", version, "listen", httpServer.Addr, "store", st.Stats())
 

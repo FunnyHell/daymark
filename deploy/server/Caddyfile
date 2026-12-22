@@ -1,7 +1,0 @@
-# Used by the "tls" profile: HTTPS in front of the sync server with a certificate from Let's Encrypt.
-{$DOMAIN} {
-	encode zstd gzip
-	reverse_proxy daymark:8080 {
-		header_up X-Forwarded-For {remote_host}
-	}
-}

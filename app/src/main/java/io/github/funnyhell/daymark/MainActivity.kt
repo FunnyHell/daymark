@@ -1,5 +1,6 @@
 package io.github.funnyhell.daymark
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -16,6 +17,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val container = (application as DaymarkApplication).container
+        handleIntent(intent)
         setContent {
             val settings by container.settings.settings.collectAsStateWithLifecycle<Settings?>(initialValue = null)
             val s = settings
@@ -23,5 +25,23 @@ class MainActivity : ComponentActivity() {
                 if (s != null) DaymarkRoot(onboardingDone = s.onboardingDone)
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleIntent(intent)
+    }
+
+    /** The update notification opens the app with [ACTION_UPDATE]: start the download right away. */
+    private fun handleIntent(intent: Intent?) {
+        if (intent?.action != ACTION_UPDATE) return
+        intent.action = null // a recreated activity must not start it again
+        val container = (application as DaymarkApplication).container
+        container.notifier.cancelUpdate()
+        container.updater.startUpdate()
+    }
+
+    companion object {
+        const val ACTION_UPDATE = "io.github.funnyhell.daymark.action.UPDATE"
     }
 }

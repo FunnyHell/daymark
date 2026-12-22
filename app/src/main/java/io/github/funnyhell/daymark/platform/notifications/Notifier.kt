@@ -65,6 +65,11 @@ class Notifier(private val context: Context, private val settings: SettingsRepos
         )
         nm.createNotificationChannel(channel(CHANNEL_HABIT, R.string.channel_habit, R.string.channel_habit_desc, NotificationManager.IMPORTANCE_HIGH))
         nm.createNotificationChannel(channel(CHANNEL_STOCK, R.string.channel_stock, R.string.channel_stock_desc, NotificationManager.IMPORTANCE_DEFAULT))
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_UPDATES, context.getString(R.string.channel_updates), NotificationManager.IMPORTANCE_LOW).apply {
+                description = context.getString(R.string.channel_updates_desc)
+            },
+        )
     }
 
     /** The medication chime bundled with the app (res/raw/medication_chime). */
@@ -324,6 +329,36 @@ class Notifier(private val context: Context, private val settings: SettingsRepos
 
     fun cancelAll() = manager.cancelAll()
 
+    /** A new version is out: the tap opens the app, which downloads and installs it. */
+    fun showUpdate(versionName: String) {
+        val intent = Intent(context, MainActivity::class.java)
+            .setAction(MainActivity.ACTION_UPDATE)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        val open = PendingIntent.getActivity(context, REQUEST_UPDATE, intent, PI_FLAGS)
+        val builder = NotificationCompat.Builder(context, CHANNEL_UPDATES)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.getString(R.string.update_notification_title, versionName))
+            .setContentText(context.getString(R.string.update_notification_text))
+            .setContentIntent(open)
+            .addAction(0, context.getString(R.string.update_now), open)
+            .setAutoCancel(true)
+        post(TAG_UPDATE, builder)
+    }
+
+    /** Android's install confirmation, when it could not open by itself because the app was in the background. */
+    fun showInstallConfirm(confirm: Intent) {
+        val open = PendingIntent.getActivity(context, REQUEST_UPDATE + 1, confirm, PI_FLAGS)
+        val builder = NotificationCompat.Builder(context, CHANNEL_UPDATES)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.getString(R.string.update_ready_title))
+            .setContentText(context.getString(R.string.update_ready_text))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+        post(TAG_UPDATE, builder)
+    }
+
+    fun cancelUpdate() = manager.cancel(TAG_UPDATE, NOTIFICATION_ID)
+
     private fun post(tag: String, builder: NotificationCompat.Builder) {
         if (!hasPermission()) return
         try {
@@ -350,6 +385,9 @@ class Notifier(private val context: Context, private val settings: SettingsRepos
         const val CHANNEL_MEDICATION = "medication_reminders_v3"
         const val CHANNEL_HABIT = "habit_reminders_v2"
         const val CHANNEL_STOCK = "low_stock_v2"
+        const val CHANNEL_UPDATES = "app_updates"
+        private const val TAG_UPDATE = "app-update"
+        private const val REQUEST_UPDATE = 9100
         private val LEGACY_CHANNELS = listOf("medication_reminders", "habit_reminders", "low_stock", "medication_reminders_v2")
         const val NOTIFICATION_ID = 1
         internal const val TAG_MED = "med:"

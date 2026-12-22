@@ -80,6 +80,15 @@ func TestSnapshotRoundTripAndCompareAndSwap(t *testing.T) {
 	if res.StatusCode != 200 || string(body) != "second" || res.Header.Get("ETag") != `"2"` {
 		t.Fatalf("get: %d %q etag=%s", res.StatusCode, body, res.Header.Get("ETag"))
 	}
+	// A device that has revision 2 gets 304 and no body; one with an older revision gets the data.
+	cond := map[string]string{"Authorization": auth["Authorization"], "If-None-Match": `"2"`}
+	if res, body := do(t, "GET", ts.URL+"/v1/snapshot", cond, nil); res.StatusCode != 304 || len(body) != 0 || res.Header.Get("ETag") != `"2"` {
+		t.Fatalf("not modified: %d %q etag=%s", res.StatusCode, body, res.Header.Get("ETag"))
+	}
+	cond["If-None-Match"] = `"1"`
+	if res, body := do(t, "GET", ts.URL+"/v1/snapshot", cond, nil); res.StatusCode != 200 || string(body) != "second" {
+		t.Fatalf("older revision: %d %q", res.StatusCode, body)
+	}
 }
 
 func TestPutNeedsIfMatchAndRespectsSizeLimit(t *testing.T) {

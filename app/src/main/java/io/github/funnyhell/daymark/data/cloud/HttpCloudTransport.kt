@@ -44,9 +44,11 @@ class HttpCloudTransport(private val timeoutMs: Int = 30_000) : CloudTransport {
         }
     }
 
-    override suspend fun download(link: CloudLink): Download {
-        val r = call("GET", "${link.server}/v1/snapshot", link, null, null)
+    override suspend fun download(link: CloudLink, knownRevision: Long?): Download {
+        val headers = knownRevision?.let { mapOf("If-None-Match" to "\"$it\"") }
+        val r = call("GET", "${link.server}/v1/snapshot", link, null, headers)
         return when (r.code) {
+            304 -> Download(r.etag ?: knownRevision ?: throw CloudException(CloudException.Reason.NOT_DAYMARK, "No revision"), null, notModified = true)
             200 -> Download(r.etag ?: throw CloudException(CloudException.Reason.NOT_DAYMARK, "No revision"), r.body)
             204 -> Download(r.etag ?: 0, null)
             else -> throw failure(r)

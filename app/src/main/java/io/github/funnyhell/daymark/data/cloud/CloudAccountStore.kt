@@ -21,6 +21,8 @@ class CloudState(
     val lastSyncAt: Instant?,
     val lastRevision: Long?,
     val lastError: CloudException.Reason?,
+    /** The local data's fingerprint after the last successful sync (see [CloudSyncEngine]). */
+    val lastFingerprint: String? = null,
 )
 
 private val Context.cloudStore: DataStore<Preferences> by preferencesDataStore(name = "cloud_sync")
@@ -39,6 +41,7 @@ class CloudAccountStore(private val context: Context) {
         val lastSyncAt = longPreferencesKey("last_sync_at")
         val lastRevision = longPreferencesKey("last_revision")
         val lastError = stringPreferencesKey("last_error")
+        val lastFingerprint = stringPreferencesKey("last_fingerprint")
     }
 
     val state: Flow<CloudState> = context.cloudStore.data.map { read(it) }
@@ -55,6 +58,7 @@ class CloudAccountStore(private val context: Context) {
             p.remove(Keys.lastSyncAt)
             p.remove(Keys.lastRevision)
             p.remove(Keys.lastError)
+            p.remove(Keys.lastFingerprint)
         }
     }
 
@@ -62,10 +66,11 @@ class CloudAccountStore(private val context: Context) {
         context.cloudStore.edit { it[Keys.autoSync] = enabled }
     }
 
-    suspend fun markSuccess(at: Instant, revision: Long) {
+    suspend fun markSuccess(at: Instant, revision: Long, fingerprint: String) {
         context.cloudStore.edit {
             it[Keys.lastSyncAt] = at.toEpochMilli()
             it[Keys.lastRevision] = revision
+            it[Keys.lastFingerprint] = fingerprint
             it.remove(Keys.lastError)
         }
     }
@@ -94,6 +99,7 @@ class CloudAccountStore(private val context: Context) {
             lastSyncAt = p[Keys.lastSyncAt]?.let(Instant::ofEpochMilli),
             lastRevision = p[Keys.lastRevision],
             lastError = p[Keys.lastError]?.let { name -> CloudException.Reason.entries.firstOrNull { it.name == name } },
+            lastFingerprint = p[Keys.lastFingerprint],
         )
     }
 }

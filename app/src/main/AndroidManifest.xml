@@ -27,6 +27,10 @@
     <!-- Device sync talks to another device on the same Wi-Fi, and (only if the user sets it up) to their own sync server. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- In-app update from GitHub Releases: the user allows it once; Android still confirms every install. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Android 14+: lets a later self-update go without a second confirmation once Daymark installed the app. -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <application
         android:name=".DaymarkApplication"
@@ -51,6 +55,9 @@
             </intent-filter>
         </activity>
 
+        <receiver
+            android:name=".platform.update.InstallResultReceiver"
+            android:exported="false" />
         <receiver
             android:name=".platform.reminders.ReminderAlarmReceiver"
             android:exported="false" />

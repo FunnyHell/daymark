@@ -19,6 +19,12 @@ android {
         versionName = System.getenv("DAYMARK_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Updates come from this repository's GitHub Releases. Only release.yml sets DAYMARK_VERSION_NAME, so local
+        // and branch builds (other versionCode numbering, maybe another key) never offer to replace themselves.
+        val repo = System.getenv("GITHUB_REPOSITORY")?.takeIf { it.isNotBlank() } ?: "FunnyHell/daymark"
+        buildConfigField("String", "UPDATE_REPO", "\"$repo\"")
+        buildConfigField("boolean", "UPDATES_ENABLED", (!System.getenv("DAYMARK_VERSION_NAME").isNullOrBlank()).toString())
     }
 
     lint {

@@ -13,13 +13,18 @@ private class FakeServer : CloudTransport {
     var data: ByteArray? = null
     var revision = 0L
     var uploads = 0
+    var bodiesSent = 0
 
     /** Called after a download, to simulate another device uploading in between. */
     var beforeUpload: (() -> Unit)? = null
 
     override suspend fun info(server: String) = ServerInfo("test", 1, 1_000_000)
     override suspend fun register(server: String) = Registration("0".repeat(32), "t")
-    override suspend fun download(link: CloudLink) = Download(revision, data)
+    override suspend fun download(link: CloudLink, knownRevision: Long?): Download {
+        if (knownRevision == revision) return Download(revision, null, notModified = true)
+        if (data != null) bodiesSent++
+        return Download(revision, data)
+    }
     override suspend fun upload(link: CloudLink, ifRevision: Long, data: ByteArray): UploadResult {
         beforeUpload?.also { beforeUpload = null }?.invoke()
         if (ifRevision != revision) return UploadResult.Conflict(revision)
@@ -36,6 +41,7 @@ private class FakeServer : CloudTransport {
 private class FakeDevice(vararg start: String) : CloudLocal {
     val items = start.toMutableSet()
     override suspend fun payload() = items.sorted().joinToString("\n").toByteArray()
+    override suspend fun fingerprint() = items.sorted().joinToString(",")
     override suspend fun applyRemote(bytes: ByteArray): Int {
         val remote = String(bytes).split("\n").filter { it.isNotEmpty() }
         val added = remote.count { items.add(it) }
@@ -126,5 +132,60 @@ class CloudSyncEngineTest {
     @Test
     fun sealingTwiceGivesDifferentBytes() {
         assertFalse(CloudCrypto.seal(key, "same".toByteArray()).contentEquals(CloudCrypto.seal(key, "same".toByteArray())))
+    }
+
+    @Test
+    fun idleSyncSendsNothing() = runTest {
+        val server = FakeServer()
+        val phone = FakeDevice("a")
+        val engine = CloudSyncEngine(server, phone)
+        val first = engine.sync(link)
+        val again = engine.sync(link, CloudSyncMark(first.revision, first.fingerprint))
+        assertFalse(again.uploaded)
+        assertEquals(1, server.uploads)
+        assertEquals(0, server.bodiesSent)
+        assertEquals(first.revision, again.revision)
+    }
+
+    @Test
+    fun localChangeOnlyIsUploadedWithoutDownloading() = runTest {
+        val server = FakeServer()
+        val phone = FakeDevice("a")
+        val engine = CloudSyncEngine(server, phone)
+        val first = engine.sync(link)
+        phone.items += "b"
+        val second = engine.sync(link, CloudSyncMark(first.revision, first.fingerprint))
+        assertTrue(second.uploaded)
+        assertEquals(0, server.bodiesSent)
+        assertEquals("a\nb", String(CloudCrypto.open(key, server.data!!)))
+    }
+
+    @Test
+    fun anotherDevicesUploadIsStillMergedAfterAMark() = runTest {
+        val server = FakeServer()
+        val phone = FakeDevice("a")
+        val tablet = FakeDevice("t")
+        val phoneEngine = CloudSyncEngine(server, phone)
+        val first = phoneEngine.sync(link)
+        CloudSyncEngine(server, tablet).sync(link) // the tablet uploads "a" + "t"
+        val second = phoneEngine.sync(link, CloudSyncMark(first.revision, first.fingerprint))
+        assertEquals(1, second.changes)
+        assertEquals(setOf("a", "t"), phone.items)
+        // nothing new on the phone: the next round is idle again
+        val third = phoneEngine.sync(link, CloudSyncMark(second.revision, second.fingerprint))
+        assertFalse(third.uploaded)
+    }
+
+    @Test
+    fun aMarkFromAnOldServerWithoutNotModifiedStillSkips() = runTest {
+        val real = FakeServer()
+        val oldServer = object : CloudTransport by real {
+            override suspend fun download(link: CloudLink, knownRevision: Long?) = Download(real.revision, real.data)
+        }
+        val phone = FakeDevice("a")
+        val first = CloudSyncEngine(oldServer, phone).sync(link)
+        val again = CloudSyncEngine(oldServer, phone).sync(link, CloudSyncMark(first.revision, first.fingerprint))
+        assertFalse(again.uploaded)
+        assertEquals(1, real.uploads)
     }
 }

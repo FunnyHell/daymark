@@ -41,8 +41,11 @@ data class ServerInfo(val version: String, val apiVersion: Int, val maxSnapshotB
 
 data class Registration(val accountId: String, val token: String)
 
-/** The cloud copy as a device sees it: [data] is null until the first upload. */
-class Download(val revision: Long, val data: ByteArray?)
+/**
+ * The cloud copy as a device sees it: [data] is null until the first upload, and also when [notModified] (the server
+ * still has the revision the device asked about, so it sent no body).
+ */
+class Download(val revision: Long, val data: ByteArray?, val notModified: Boolean = false)
 
 sealed interface UploadResult {
     data class Stored(val revision: Long) : UploadResult
@@ -55,7 +58,8 @@ sealed interface UploadResult {
 interface CloudTransport {
     suspend fun info(server: String): ServerInfo
     suspend fun register(server: String): Registration
-    suspend fun download(link: CloudLink): Download
+    /** With [knownRevision] the server may answer "not modified" instead of sending the same data again. */
+    suspend fun download(link: CloudLink, knownRevision: Long? = null): Download
     suspend fun upload(link: CloudLink, ifRevision: Long, data: ByteArray): UploadResult
     suspend fun deleteAccount(link: CloudLink)
 }

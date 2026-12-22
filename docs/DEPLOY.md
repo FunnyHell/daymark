@@ -86,7 +86,7 @@ GitHub → Settings → Secrets and variables → Actions.
 
 | Секрет | Зачем |
 |---|---|
-| `DEBUG_KEYSTORE_BASE64` | ключ подписи APK (тот же, что у установленного приложения), `base64 -w0 ~/.android/debug.keystore`; без него берётся ключ из кэша Actions, а если и его нет — релиз APK не собирается (см. ADR-043) |
+| `DEBUG_KEYSTORE_BASE64` | ключ подписи APK (задан 2026-12-22, копия — `~/.android/daymark-signing.keystore` у владельца; прочитать секрет из GitHub нельзя, копию беречь), `base64 -w0 <файл>`; без него берётся ключ из кэша Actions, а если и его нет — релиз APK не собирается (см. ADR-043) |
 | `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`, `DEPLOY_PATH`, `DEPLOY_PORT` | обновить сервер сразу после сборки, не дожидаясь `updater` (`DEPLOY_PATH` по умолчанию `/opt/daymark`) |
 
 Образ публикуется в GHCR от имени `GITHUB_TOKEN`, секреты для этого не нужны. **Первый раз** пакет создаётся приватным: GitHub → профиль → Packages → `daymark-server` → Package settings → Change visibility → Public (тогда на сервере не нужен токен), либо дайте серверу токен `read:packages` при `setup.sh`.

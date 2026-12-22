@@ -1273,7 +1273,7 @@ Routines consist of steps ("brush teeth ×2, shower"), and some lists are weekly
 - Deleting data is merged as deletions (`deleted_records`); deleting the cloud account does not delete data on phones.
 - The app now uses the network for this feature (INTERNET was already declared for Wi-Fi sync). Without a configured account nothing is sent.
 - Workout notes and settings are still not synced (as with Wi-Fi sync).
-- Not verified: a sync between two real phones through a real server, battery effect of the 6-hour worker, behavior on a captive-portal network.
+- Not verified: a sync between two real phones through a real server, battery effect of the 6-hour worker (now 30 minutes, ADR-046), behavior on a captive-portal network.
 
 #### Date
 
@@ -1297,3 +1297,23 @@ Routines consist of steps ("brush teeth ×2, shower"), and some lists are weekly
 - The access token (not the data, which is AES-256-GCM encrypted on the phone) can be read by anyone on the path, and anyone who learns the address can create accounts up to `MAX_ACCOUNTS`. An eavesdropper with the token can download or delete the encrypted snapshot, not read it.
 - https addresses still work (for example behind someone's own reverse proxy), but the project ships no TLS setup.
 - The updater no longer mounts a ghcr.io login: the `daymark-server` package must be public.
+
+---
+
+## ADR-046 — Cloud sync every 30 minutes with cheap idle rounds; in-app updates from GitHub Releases
+
+**Status:** Accepted (2026-12-23).
+
+**Context.** The owner wants background sync every 30–60 minutes "depending on the battery cost", and an update notification and button that download and start the APK. Push from the server was discussed and declined: on Android it needs Firebase Cloud Messaging (a background app cannot keep its own connection), which the owner does not want.
+
+**Decision.**
+- `CloudSyncWorker` runs every 30 minutes (the WorkManager minimum is 15) with a network and not on a low battery; the old 6-hour schedule is replaced with `ExistingPeriodicWorkPolicy.UPDATE`.
+- Before, every round downloaded and re-uploaded the whole snapshot. Now the coordinator stores the server revision and a fingerprint of the local data after each success; the engine sends `If-None-Match: "<revision>"` (the server answers `304` without a body) and, when the local fingerprint is the same too, does nothing else. Only local changes → upload without a download. Another device's upload → the usual merge. A server without `304` that returns the same revision is treated the same way. The fingerprint is taken before the payload is built, so an edit made during a sync is uploaded by the next one, never lost.
+- Updates: `platform/update/AppUpdater` reads `api.github.com/repos/<repo>/releases/latest`, takes the versionCode from the tag (`v<series>.<run number>` = versionCode of release.yml builds), downloads the APK, verifies it against the `.apk.sha256` asset and writes it into a `PackageInstaller` session. Android confirms the install (on Android 12+ a later self-update may go without asking once Daymark is the installer) and rejects another signing key. The first time, Android asks to allow installs from Daymark; the dialog continues by itself after the user returns.
+- A notification (channel "App updates", once per version) comes from `UpdateCheckWorker` every 12 hours; the app also checks when it opens (at most every 3 hours). Settings → App updates shows the state, a Check/Update button and a switch for automatic checks. Only release.yml builds (`BuildConfig.UPDATES_ENABLED`) look for updates: local and branch builds number versions differently and may be signed with another key.
+
+**Consequences.**
+- With nothing new, a background round costs one small HTTP request and a local hash of the data; Doze still batches runs into its maintenance windows, so on an idle phone they are less frequent than 30 minutes. The real battery effect is not measured yet.
+- The app now contacts GitHub (only in release builds, can be switched off). No data or identifiers are sent; GitHub sees the request and the IP address.
+- New permissions: `REQUEST_INSTALL_PACKAGES` (the user grants it in system settings) and `UPDATE_PACKAGES_WITHOUT_USER_ACTION` (Android 14+, install-time).
+- The release tag format and the `.apk.sha256` asset are now part of the update contract: release.yml must keep them.

@@ -851,6 +851,7 @@ app/src/main/java/io/github/funnyhell/daymark/
     notifications/        Notifier (channels, private lock-screen versions), NotificationActionReceiver
     reminders/            ReminderEngine (single alarm), ReminderAlarmReceiver, SystemEventReceiver
     work/                 MaintenanceWorker (6-hourly WorkManager safety net)
+    update/               AppUpdater (GitHub Releases → checked APK → PackageInstaller), UpdateCheckWorker, InstallResultReceiver
     widgets/              Glance widgets (habits, medications, today, progress, calendar, streak, week), ActionCallbacks, WidgetUpdater
   ui/                     Compose screens and ViewModels: today, habits, medications, history, settings, onboarding
 ```
@@ -889,5 +890,6 @@ phone A ──encrypt(AES-GCM, key on devices)──► server: snapshot.bin + r
 ```
 
 - App: `data/cloud` (`CloudLink` link format and address rules, `CloudCrypto`, `CloudTransport` + `HttpCloudTransport`, `CloudSyncEngine`, `CloudAccountStore`), `platform/cloud` (`CloudSyncCoordinator` triggers and status, `CloudSyncWorker`), `ui/sync/CloudSyncScreen`.
+- Idle rounds: the coordinator keeps the server revision and the local data fingerprint (`SyncRepository.fingerprint`, SHA-256 without the export time) of the last success; the engine asks `If-None-Match` and skips download and upload when neither side changed (ADR-046).
 - Server: `server/internal/store` (one directory per account, atomic file writes, token stored as a hash), `server/internal/api` (HTTP, limits), `server/cmd/daymark-server`. Operation: docs/DEPLOY.md.
 - The merge logic stays on the device and is shared with Wi-Fi sync; the server has no knowledge of habits or medications.

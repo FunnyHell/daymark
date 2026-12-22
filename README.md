@@ -61,7 +61,7 @@ Daymark records what you enter and reminds you at the times you choose. It does 
 
 **Cloud sync (your own server)**
 - Run the server once (docs/DEPLOY.md: unpack the kit from the GitHub Release and run `bash setup.sh`, a Docker image that updates itself from this repository). Then Settings → Cloud sync: enter the server address (`http://<public IP>:8083`, as printed by the server's setup; an address without a scheme means http) and tap Create. The connection is not encrypted, the app warns about it; your data still is. On the other device open the same screen on the first one, Share link, and paste it on the second under "Already have an account?".
-- Data is merged the same way as Wi-Fi sync, so a dose taken on two devices counts once. Sync runs on the button, shortly after changes, when the app opens and a few times a day in the background.
+- Data is merged the same way as Wi-Fi sync, so a dose taken on two devices counts once. Sync runs on the button, shortly after changes, when the app opens and every 30 minutes in the background (with a network and not on a low battery; when nothing changed, that is one tiny request).
 - The link contains the key to your data: send it only to your own devices. Without any link the cloud copy cannot be read, not even by the server's owner.
 
 **Sync between devices**
@@ -152,6 +152,8 @@ Please report the results (or anything odd) so they can be recorded in `docs/DEV
 ## Data and privacy
 
 All data is stored locally in a Room database on the device. Nothing is sent anywhere unless you set up sync: device sync talks directly to your other device on the same Wi-Fi, and cloud sync (optional, off by default) talks only to a server you run yourself. Cloud data is compressed and encrypted on the phone with a key that never leaves your devices; the server stores an unreadable copy (this is why Android lists the network permission). Android cloud backup of app data is disabled because the data is sensitive; use Export to keep a copy. Exported files contain medication and routine history — store them privately.
+
+App updates: release builds ask GitHub (`api.github.com`, this repository's Releases) for a new version twice a day and when the app opens; nothing about you or your data is sent, but GitHub sees the request. Turn it off in Settings → App updates → "Check for updates automatically"; the "Check" button still works. "Update" downloads the APK, checks it against the published SHA-256 and opens Android's installer (Android asks once to allow installs from Daymark, and refuses an APK signed with another key).
 
 ## Product name
 

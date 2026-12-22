@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -114,16 +115,29 @@ func TestAccountsAreIsolatedAndTokenIsChecked(t *testing.T) {
 	}
 }
 
-func TestRegistrationKeyAndAccountLimit(t *testing.T) {
-	ts := newServer(t, Config{RegistrationKey: "letmein"}, 1)
+func TestAccountLimit(t *testing.T) {
+	ts := newServer(t, Config{}, 1)
+	if r, _ := do(t, "POST", ts.URL+"/v1/accounts", nil, nil); r.StatusCode != 201 {
+		t.Fatalf("first account: %d", r.StatusCode)
+	}
 	if r, _ := do(t, "POST", ts.URL+"/v1/accounts", nil, nil); r.StatusCode != 403 {
-		t.Fatalf("without key: %d", r.StatusCode)
-	}
-	if r, _ := do(t, "POST", ts.URL+"/v1/accounts", map[string]string{"X-Registration-Key": "letmein"}, nil); r.StatusCode != 201 {
-		t.Fatalf("with key: %d", r.StatusCode)
-	}
-	if r, _ := do(t, "POST", ts.URL+"/v1/accounts", map[string]string{"X-Registration-Key": "letmein"}, nil); r.StatusCode != 403 {
 		t.Fatalf("over the limit: %d", r.StatusCode)
+	}
+}
+
+func TestRegistrationIgnoresKeyHeaderAndForwardedFor(t *testing.T) {
+	ts := newServer(t, Config{}, 50)
+	// The old registration key header means nothing now; X-Forwarded-For must not let one client dodge the rate limit.
+	h := map[string]string{"X-Registration-Key": "anything"}
+	for i := 0; i < 5; i++ {
+		h["X-Forwarded-For"] = "10.0.0." + strconv.Itoa(i)
+		if r, _ := do(t, "POST", ts.URL+"/v1/accounts", h, nil); r.StatusCode != 201 {
+			t.Fatalf("registration %d: %d", i, r.StatusCode)
+		}
+	}
+	h["X-Forwarded-For"] = "10.0.0.99"
+	if r, _ := do(t, "POST", ts.URL+"/v1/accounts", h, nil); r.StatusCode != 429 {
+		t.Fatalf("sixth registration from one address: %d", r.StatusCode)
 	}
 }
 
@@ -150,11 +164,11 @@ func TestDeleteAccount(t *testing.T) {
 }
 
 func TestInfoAndHealth(t *testing.T) {
-	ts := newServer(t, Config{Version: "1.2.3", RegistrationKey: "k"}, 5)
+	ts := newServer(t, Config{Version: "1.2.3"}, 5)
 	_, body := do(t, "GET", ts.URL+"/v1/info", nil, nil)
 	var info map[string]any
 	json.Unmarshal(body, &info)
-	if info["version"] != "1.2.3" || info["registrationKeyRequired"] != true || info["apiVersion"] != float64(1) {
+	if info["version"] != "1.2.3" || info["apiVersion"] != float64(1) {
 		t.Fatalf("info: %s", body)
 	}
 	if r, _ := do(t, "GET", ts.URL+"/healthz", nil, nil); r.StatusCode != 200 {

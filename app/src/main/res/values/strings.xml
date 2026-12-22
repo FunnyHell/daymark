@@ -708,8 +708,8 @@
     <string name="cloud_intro">Keeps your devices in step through a server you run yourself. Your data is encrypted on the phone before it is sent: the server only stores an unreadable copy.</string>
     <string name="cloud_create">New account</string>
     <string name="cloud_create_hint">Enter the address of your Daymark server. A new account and a new encryption key are created on this phone.</string>
+    <string name="cloud_http_warning">The connection is not encrypted (http): the access token travels in plain text. Your data stays encrypted.</string>
     <string name="cloud_server">Server address</string>
-    <string name="cloud_registration_key">Registration key (if the server asks)</string>
     <string name="cloud_create_button">Create and sync</string>
     <string name="cloud_join">Already have an account?</string>
     <string name="cloud_join_hint">On the other device open Cloud sync and share its link, then paste it here.</string>
@@ -729,10 +729,9 @@
     <string name="cloud_delete_title">Delete the cloud copy?</string>
     <string name="cloud_delete_body">The account and its data are removed from the server and this device is disconnected. Other devices stop syncing. Data on the phones stays.</string>
     <string name="cloud_error_network">Cannot reach the server. Check the address and the connection.</string>
-    <string name="cloud_error_invalid_server">This is not a usable address. Use https://… (http only inside your own network).</string>
+    <string name="cloud_error_invalid_server">This is not a usable address. Use host:port or http(s)://host:port.</string>
     <string name="cloud_error_not_daymark">The address answered, but it is not a Daymark server of this version.</string>
     <string name="cloud_error_unauthorized">The server does not accept this account. It may have been deleted; connect again with a new link.</string>
-    <string name="cloud_error_registration">The server needs a registration key, and it is missing or wrong.</string>
     <string name="cloud_error_full">The server accepts no more accounts.</string>
     <string name="cloud_error_rate">Too many attempts. Try again later.</string>
     <string name="cloud_error_too_large">The data is larger than the server accepts.</string>

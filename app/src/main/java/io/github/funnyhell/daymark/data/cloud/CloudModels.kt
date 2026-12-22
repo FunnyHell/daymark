@@ -5,7 +5,7 @@ class CloudException(val reason: Reason, message: String, cause: Throwable? = nu
         /** The server could not be reached. */
         NETWORK,
 
-        /** The address is not a usable server address (or plain http to a server outside the local network). */
+        /** The address is not a usable server address. */
         INVALID_SERVER,
 
         /** The address answered, but it is not a Daymark server (or speaks another protocol version). */
@@ -13,9 +13,6 @@ class CloudException(val reason: Reason, message: String, cause: Throwable? = nu
 
         /** The account id or token is not accepted (the account was deleted, or the link is wrong). */
         UNAUTHORIZED,
-
-        /** The server wants a registration key and the given one is missing or wrong. */
-        REGISTRATION_DENIED,
 
         /** The server accepts no more accounts. */
         SERVER_FULL,
@@ -40,7 +37,7 @@ class CloudException(val reason: Reason, message: String, cause: Throwable? = nu
     }
 }
 
-data class ServerInfo(val version: String, val apiVersion: Int, val registrationKeyRequired: Boolean, val maxSnapshotBytes: Long)
+data class ServerInfo(val version: String, val apiVersion: Int, val maxSnapshotBytes: Long)
 
 data class Registration(val accountId: String, val token: String)
 
@@ -57,7 +54,7 @@ sealed interface UploadResult {
 /** The few calls the sync needs from the server. [HttpCloudTransport] is the real one; tests use a fake. */
 interface CloudTransport {
     suspend fun info(server: String): ServerInfo
-    suspend fun register(server: String, registrationKey: String?): Registration
+    suspend fun register(server: String): Registration
     suspend fun download(link: CloudLink): Download
     suspend fun upload(link: CloudLink, ifRevision: Long, data: ByteArray): UploadResult
     suspend fun deleteAccount(link: CloudLink)

@@ -41,21 +41,21 @@ class CloudLinkTest {
 
     @Test
     fun serverAddressIsNormalized() {
-        assertEquals("https://sync.example.com", CloudLink.normalizeServer("sync.example.com"))
+        assertEquals("http://sync.example.com", CloudLink.normalizeServer("sync.example.com"))
+        assertEquals("http://203.0.113.10:8083", CloudLink.normalizeServer("203.0.113.10:8083"))
         assertEquals("https://sync.example.com", CloudLink.normalizeServer("  HTTPS://Sync.Example.com/ "))
         assertEquals("https://sync.example.com:8443", CloudLink.normalizeServer("https://sync.example.com:8443"))
         assertEquals("http://192.168.1.20:8080", CloudLink.normalizeServer("http://192.168.1.20:8080"))
     }
 
     @Test
-    fun plainHttpIsOnlyAllowedInsideTheLocalNetwork() {
-        for (ok in listOf("http://localhost:8080", "http://10.0.0.5", "http://172.20.1.1", "http://192.168.0.2:8080",
-            "http://100.101.102.103:8080", "http://nas.local:8080", "http://nas:8080", "http://127.0.0.1:8080")) {
-            assertNotNull(ok, CloudLink.normalizeServer(ok))
+    fun plainHttpIsAcceptedForAnyAddress() {
+        for (ok in listOf("http://localhost:8080", "http://10.0.0.5", "http://192.168.0.2:8080", "http://nas:8080",
+            "http://sync.example.com", "http://8.8.8.8:8083", "http://203.0.113.10:8083", "http://[2001:db8::1]:8083")) {
+            assertEquals(ok, CloudLink.normalizeServer(ok))
         }
-        for (bad in listOf("http://sync.example.com", "http://8.8.8.8", "http://172.32.0.1", "http://100.128.0.1")) {
-            assertNull(bad, CloudLink.normalizeServer(bad))
-        }
+        assertEquals("http://8.8.8.8:8083", CloudLink.normalizeServer("8.8.8.8:8083"))
+        assertEquals("http://[2001:db8::1]:8083", CloudLink.normalizeServer("[2001:db8::1]:8083"))
     }
 
     @Test
@@ -64,6 +64,5 @@ class CloudLinkTest {
             "https://sync.example.com?x=1", "https://")) {
             assertNull(bad, CloudLink.normalizeServer(bad))
         }
-        assertTrue(CloudLink.isLocalHost("[::1]"))
     }
 }

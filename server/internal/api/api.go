@@ -1,7 +1,7 @@
 // Package api is the HTTP side of the Daymark sync server.
 //
 //	GET    /healthz          liveness
-//	GET    /v1/info          server name, version, whether a registration key is needed
+//	GET    /v1/info          server name, version, API version, size limit
 //	POST   /v1/accounts      create an account -> {accountId, token}
 //	GET    /v1/snapshot      download the encrypted snapshot (204 before the first upload)
 //	PUT    /v1/snapshot      upload; If-Match: "<revision>" is required (compare-and-swap)
@@ -11,7 +11,6 @@
 package api
 
 import (
-	"crypto/subtle"
 	"encoding/json"
 	"errors"
 	"io"
@@ -27,10 +26,8 @@ import (
 )
 
 type Config struct {
-	Version         string
-	RegistrationKey string // empty = anyone who can reach the server may register (limited by MaxAccounts)
-	MaxBytes        int
-	TrustProxy      bool // take the client address from X-Forwarded-For (only behind your own reverse proxy)
+	Version  string
+	MaxBytes int
 }
 
 type Server struct {
@@ -77,11 +74,6 @@ func (s *Server) logging(next http.Handler) http.Handler {
 }
 
 func (s *Server) clientIP(r *http.Request) string {
-	if s.cfg.TrustProxy {
-		if fwd := r.Header.Get("X-Forwarded-For"); fwd != "" {
-			return strings.TrimSpace(strings.Split(fwd, ",")[0])
-		}
-	}
 	host, _, err := net.SplitHostPort(r.RemoteAddr)
 	if err != nil {
 		return r.RemoteAddr
@@ -101,11 +93,10 @@ func fail(w http.ResponseWriter, status int, code string) {
 
 func (s *Server) info(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, map[string]any{
-		"name":                    "daymark-server",
-		"version":                 s.cfg.Version,
-		"apiVersion":              1,
-		"registrationKeyRequired": s.cfg.RegistrationKey != "",
-		"maxSnapshotBytes":        s.cfg.MaxBytes,
+		"name":             "daymark-server",
+		"version":          s.cfg.Version,
+		"apiVersion":       1,
+		"maxSnapshotBytes": s.cfg.MaxBytes,
 	})
 }
 
@@ -114,13 +105,6 @@ func (s *Server) createAccount(w http.ResponseWriter, r *http.Request) {
 	if !s.limiter.allow("register:"+ip, 5, time.Hour) {
 		fail(w, http.StatusTooManyRequests, "rate_limited")
 		return
-	}
-	if s.cfg.RegistrationKey != "" {
-		given := r.Header.Get("X-Registration-Key")
-		if subtle.ConstantTimeCompare([]byte(given), []byte(s.cfg.RegistrationKey)) != 1 {
-			fail(w, http.StatusForbidden, "registration_key_required")
-			return
-		}
 	}
 	id, token, err := s.store.Create()
 	if errors.Is(err, store.ErrTooMany) {

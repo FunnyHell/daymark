@@ -50,6 +50,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.runtime.rememberCoroutineScope
+import io.github.funnyhell.daymark.container
+import io.github.funnyhell.daymark.platform.update.UpdateState
+import io.github.funnyhell.daymark.ui.update.updateStatusText
+import kotlinx.coroutines.launch
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.funnyhell.daymark.BuildConfig
@@ -276,6 +281,7 @@ fun SettingsScreen(
         SwitchRow(stringResource(R.string.settings_hide_names), stringResource(R.string.settings_hide_names_desc), s.hideNamesOnLockScreen, vm::setHideNames)
 
         SectionHeader(stringResource(R.string.settings_about))
+        UpdateRows()
         SmallText(stringResource(R.string.about_version, BuildConfig.VERSION_NAME, BuildConfig.APPLICATION_ID))
         SmallText(stringResource(R.string.about_privacy))
         SmallText(stringResource(R.string.medical_disclaimer))
@@ -503,6 +509,31 @@ private fun StatusRow(title: String, status: String, action: String, onAction: (
         }
         TextButton(onClick = onAction) { Text(action) }
     }
+}
+
+/** Update status with "check" / "update" and the switch for background checks (GitHub Releases, ADR-046). */
+@Composable
+private fun UpdateRows() {
+    val updater = LocalContext.current.container.updater
+    val state by updater.state.collectAsStateWithLifecycle()
+    val auto by updater.auto.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+    if (state == UpdateState.Unsupported) {
+        SmallText(updateStatusText(state))
+        return
+    }
+    val busy = state == UpdateState.Checking || state is UpdateState.Downloading || state is UpdateState.Installing
+    val available = state is UpdateState.Available || state is UpdateState.NeedsPermission ||
+        (state as? UpdateState.Failed)?.release != null
+    StatusRow(
+        stringResource(R.string.update_title),
+        updateStatusText(state),
+        stringResource(if (available) R.string.update_now else R.string.update_check),
+    ) {
+        // While busy the button opens the dialog with the progress.
+        if (busy || available) updater.startUpdate() else scope.launch { updater.check(force = true) }
+    }
+    SwitchRow(stringResource(R.string.update_auto), stringResource(R.string.update_auto_desc), auto, updater::setCheckAutomatically)
 }
 
 /** A row that opens something: title, one line of detail and a chevron. */

@@ -53,6 +53,7 @@ class AppContainer(context: Context, scope: CoroutineScope) : DataChangeListener
     val syncCoordinator = SyncCoordinator(appContext, settings, sync, PairedDevices(appContext), time, scope)
     val cloud = CloudSyncCoordinator(CloudAccountStore(appContext), HttpCloudTransport(), sync, time, scope)
     val notifier = Notifier(appContext, settings)
+    val updater = io.github.funnyhell.daymark.platform.update.AppUpdater(appContext, scope, notifier)
     val reminders = ReminderEngine(appContext, habits, medications, settings, notifier, time)
 
     /**

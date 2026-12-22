@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Application
 import android.os.Bundle
 import io.github.funnyhell.daymark.platform.cloud.CloudSyncWorker
+import io.github.funnyhell.daymark.platform.update.UpdateCheckWorker
 import io.github.funnyhell.daymark.platform.work.MaintenanceWorker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -17,6 +18,11 @@ class DaymarkApplication : Application() {
     /** Process-wide scope for short work started by the app itself (not tied to a screen). */
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
+    /** True while an activity of the app is on screen (the installer's confirmation may then open directly). */
+    @Volatile
+    var visible = false
+        private set
+
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this, appScope)
@@ -24,8 +30,12 @@ class DaymarkApplication : Application() {
         io.github.funnyhell.daymark.module.ModuleRegistry.all.forEach { it.onAppStart(this) }
         MaintenanceWorker.schedule(this)
         CloudSyncWorker.schedule(this)
+        container.updater.cleanUp()
+        if (container.updater.checkAutomatically) UpdateCheckWorker.schedule(this) else UpdateCheckWorker.cancel(this)
         appScope.launch { container.reminders.runCheck() }
         registerActivityLifecycleCallbacks(ForegroundTracker { visible ->
+            this.visible = visible
+            if (visible && container.updater.checkAutomatically) appScope.launch { container.updater.check() }
             if (visible) container.syncCoordinator.onForeground() else container.syncCoordinator.onBackground()
             if (visible) container.cloud.onForeground()
             if (visible) {

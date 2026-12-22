@@ -132,6 +132,7 @@ fun DaymarkRoot(onboardingDone: Boolean) {
             // Every module registers its screens, also while it is off, so open links and the back stack stay valid.
             ModuleRegistry.all.forEach { module -> with(module) { screens(navigator) } }
         }
+        io.github.funnyhell.daymark.ui.update.UpdateDialog()
         // One snackbar host above all screens, kept clear of the bottom navigation bar.
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 88.dp)) { data ->
             key(data) { SwipeableSnackbar(data) }

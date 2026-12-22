@@ -44,3 +44,4 @@ deploy/server/.env
 deploy/server/data/
 deploy/server/caddy-data/
 server/data/
+!.env.example

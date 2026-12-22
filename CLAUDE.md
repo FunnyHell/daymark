@@ -24,7 +24,7 @@
 | `app/.../data/sync`, `platform/sync` | сокеты, AES-GCM | Синхронизация по Wi-Fi (ADR-030, ADR-033) и слияние данных `SyncMerger` |
 | `app/.../data/cloud`, `platform/cloud`, `ui/sync/CloudSyncScreen.kt` | HttpURLConnection, AES-GCM | Облачная синхронизация (ADR-044): ссылка, шифрование, транспорт, движок, координатор, экран |
 | `server/` | Go 1.22, только стандартная библиотека | Сервер синхронизации: аккаунты, зашифрованный снимок, CAS по ревизии. Тесты: `cd server && go test -race ./...` |
-| `deploy/server/` | Docker Compose, Caddy (необязательно) | Установка на сервер: `setup.sh`, `docker-compose.yml`, контейнер `updater` |
+| `deploy/server/` | Docker Compose, nginx + certbot (`gateway.sh`) | Установка на сервер: `setup.sh`, `docker-compose.yml`, контейнер `updater` |
 | `.github/workflows/` | GitHub Actions | `android.yml`, `server.yml`, `release.yml` |
 
 ## Команды
@@ -43,6 +43,10 @@ DATA_DIR=/tmp/daymark-data go run ./cmd/daymark-server
 Docker на ноутбуке владельца не установлен: образ собирает и проверяет CI (`server.yml` запускает контейнер и дёргает его по HTTP).
 
 ## Известные грабли
+
+- Compose подставляет переменные во всех сервисах, даже в выключенных профилях: `${VAR:?}` в необязательном сервисе ломает запуск.
+- На одном сервере живут несколько проектов: порты не пересекать (Finance 8080/8444, Daymark 8081/8445). `deploy/server/gateway.sh` одинаков с finance-controller, менять в обоих.
+- `.env.example` должен быть в git (`!.env.example` в `.gitignore`).
 
 - Облачный движок опирается на то, что `SyncMerger.merge` не зависит от порядка и повторяем. Менять слияние — только с тестами на сходимость двух устройств (`SyncMergerTest`, `CloudSyncEngineTest`).
 - Android блокирует `http://` по умолчанию; `network_security_config.xml` разрешает его глобально, а запрет для не-локальных адресов — в `CloudLink.normalizeServer`. Не ослаблять эту проверку.

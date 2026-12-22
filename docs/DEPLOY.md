@@ -34,33 +34,22 @@ API сервера (всё, кроме `/healthz`, `/v1/info` и регистр�
 
 ## 2. Сервер (один раз)
 
-Нужен Linux с Docker (скрипт сам поставит его на Debian/Ubuntu/Mint) и открытый порт. Исходники на сервере не нужны — только папка `deploy/server/`:
+Нужен Linux с Docker (скрипт сам поставит его на Debian/Ubuntu/Mint). Исходники не нужны — только папка `deploy/server/`:
 
 ```bash
 scp -r deploy/server user@server:~/daymark && ssh user@server
 cd ~/daymark
-bash setup.sh
+bash setup.sh <публичный IP или домен>   # HTTPS на порту 8445
+bash setup.sh                            # без HTTPS, только локальная сеть: http://<IP>:8081
 ```
 
-`setup.sh` ставит Docker (если нет), создаёт `.env` с новым `REGISTRATION_KEY` (**запишите его**: он вводится в приложении при создании аккаунта), скачивает образ (если пакет приватный — попросит токен `read:packages`), запускает сервер и контейнер `updater`. Проверка:
-
-```bash
-curl http://localhost:8080/v1/info
-docker compose logs -f daymark
-```
+`setup.sh` создаёт `.env` с новым `REGISTRATION_KEY` (**запишите его**), скачивает образ (если пакет приватный, попросит токен `read:packages`), запускает сервер и `updater`. Проверка: `curl http://localhost:8081/v1/info`.
 
 ### HTTPS
 
-Токен передаётся в каждом запросе, поэтому вне домашней сети нужен HTTPS (сами данные зашифрованы в любом случае). Приложение **отказывается** от `http://` для любого адреса, кроме локальной сети (`localhost`, 10.x, 172.16–31.x, 192.168.x, 100.64/10 — Tailscale, `*.local`, имена без точки).
+`gateway.sh` поднимает в `~/edge-gateway` общий для всех серверов машины nginx и certbot: один сертификат Let's Encrypt на IP или домен, у каждого приложения свой порт (Daymark — 8445, Finance Controller — 8444). Сертификат на IP живёт около 6 дней и продлевается сам, поэтому порт 80 должен быть постоянно открыт снаружи. Адрес за NAT провайдера (без белого IP) не подойдёт.
 
-С доменом (A-запись на сервер, порты 80 и 443 открыты):
-
-```bash
-# в .env: DOMAIN=sync.example.com  TRUST_PROXY=true  BIND_ADDRESS=127.0.0.1
-docker compose --profile tls up -d
-```
-
-Caddy сам получит сертификат Let's Encrypt. Без домена — Tailscale/WireGuard и `http://100.x.y.z:8080`, или свой обратный прокси перед портом 8080 (тогда `TRUST_PROXY=true`, иначе лимиты считаются по адресу прокси).
+Самоподписанный сертификат приложение не примет: оно доверяет только системным центрам сертификации.
 
 ### Настройки (`.env`)
 
@@ -70,8 +59,8 @@ Caddy сам получит сертификат Let's Encrypt. Без доме�
 | `REGISTRATION_KEY` | пусто | кто может создать аккаунт; пусто = любой, кто достучится (ограничено `MAX_ACCOUNTS`) |
 | `MAX_ACCOUNTS` | 20 | |
 | `MAX_SNAPSHOT_BYTES` | 33554432 | |
-| `PORT`, `BIND_ADDRESS` | 8080, 0.0.0.0 | |
-| `DOMAIN`, `TRUST_PROXY` | пусто, false | HTTPS через Caddy / доверять `X-Forwarded-For` |
+| `PORT`, `BIND_ADDRESS` | 8081, 0.0.0.0 | |
+| `PUBLIC_HOST`, `HTTPS_PORT`, `TRUST_PROXY` | пусто, 8445, false | адрес и порт HTTPS (пишет `setup.sh`) |
 | `DAYMARK_TAG` | latest | закрепить версию: `0.2.5` или `sha-<коммит>` |
 
 Данные — в `./data` рядом с `docker-compose.yml` (по папке на аккаунт). **Это нужно бэкапить**: потеряв её, вы теряете только облачную копию, данные на телефонах остаются.

@@ -3,8 +3,7 @@
 #
 #   daymark  - the sync server (encrypted snapshots, one per account)
 #   updater  - every 5 min pulls a newer image and recreates the container only if there is one
-#   caddy    - optional HTTPS with an automatic certificate:  docker compose --profile tls up -d
-#              (needs DOMAIN in .env and ports 80/443 open to the Internet)
+# HTTPS is provided by gateway.sh (one nginx and certificate shared by all servers on this machine).
 name: daymark
 
 services:
@@ -19,7 +18,7 @@ services:
     volumes:
       - ./data:/data                 # accounts and snapshots - back this folder up
     ports:
-      - "${BIND_ADDRESS:-0.0.0.0}:${PORT:-8080}:8080"   # with caddy: BIND_ADDRESS=127.0.0.1
+      - "${BIND_ADDRESS:-0.0.0.0}:${PORT:-8081}:8080"   # setup.sh sets 127.0.0.1 when HTTPS is on
     mem_limit: 128m
     logging:
       driver: json-file
@@ -49,18 +48,3 @@ services:
     logging:
       driver: json-file
       options: { max-size: "1m", max-file: "2" }
-
-  caddy:
-    image: caddy:2-alpine
-    container_name: daymark-caddy
-    profiles: ["tls"]
-    restart: unless-stopped
-    environment:
-      DOMAIN: ${DOMAIN:?set DOMAIN in .env to use the tls profile}
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./caddy-data:/data
-    depends_on: [daymark]

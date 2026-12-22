@@ -1,0 +1,5 @@
+source_branch=feature/background-sync-updates
+source_commit=087cfd0ef657e91ef524bc3350d77d4884719b32
+run_url=https://github.com/FunnyHell/daymark/actions/runs/51170911793
+version_code=72
+apk_cert_sha256=0d5e77c5a323964f25edde0d033b6c9f6b56d08a52244dcbb35f3c4a0b4bbc36

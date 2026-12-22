@@ -22,7 +22,6 @@ class HttpCloudTransport(private val timeoutMs: Int = 30_000) : CloudTransport {
             ServerInfo(
                 json.optString("version"),
                 json.optInt("apiVersion"),
-                json.optBoolean("registrationKeyRequired"),
                 json.optLong("maxSnapshotBytes"),
             )
         } catch (e: org.json.JSONException) {
@@ -30,15 +29,11 @@ class HttpCloudTransport(private val timeoutMs: Int = 30_000) : CloudTransport {
         }
     }
 
-    override suspend fun register(server: String, registrationKey: String?): Registration {
-        val headers = registrationKey?.takeIf { it.isNotBlank() }?.let { mapOf("X-Registration-Key" to it.trim()) }
-        val r = call("POST", "$server/v1/accounts", null, null, headers)
+    override suspend fun register(server: String): Registration {
+        val r = call("POST", "$server/v1/accounts", null, null, null)
         when (r.code) {
             201 -> Unit
-            403 -> throw CloudException(
-                if (errorCode(r) == "account_limit") CloudException.Reason.SERVER_FULL else CloudException.Reason.REGISTRATION_DENIED,
-                "HTTP 403",
-            )
+            403 -> throw if (errorCode(r) == "account_limit") CloudException(CloudException.Reason.SERVER_FULL, "HTTP 403") else failure(r)
             else -> throw failure(r)
         }
         return try {

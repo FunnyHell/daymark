@@ -17,8 +17,8 @@ private class FakeServer : CloudTransport {
     /** Called after a download, to simulate another device uploading in between. */
     var beforeUpload: (() -> Unit)? = null
 
-    override suspend fun info(server: String) = ServerInfo("test", 1, false, 1_000_000)
-    override suspend fun register(server: String, registrationKey: String?) = Registration("0".repeat(32), "t")
+    override suspend fun info(server: String) = ServerInfo("test", 1, 1_000_000)
+    override suspend fun register(server: String) = Registration("0".repeat(32), "t")
     override suspend fun download(link: CloudLink) = Download(revision, data)
     override suspend fun upload(link: CloudLink, ifRevision: Long, data: ByteArray): UploadResult {
         beforeUpload?.also { beforeUpload = null }?.invoke()

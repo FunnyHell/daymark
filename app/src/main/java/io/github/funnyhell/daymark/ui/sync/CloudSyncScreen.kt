@@ -46,7 +46,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -76,7 +75,6 @@ internal fun cloudErrorText(reason: CloudException.Reason): Int = when (reason) 
     CloudException.Reason.INVALID_SERVER -> R.string.cloud_error_invalid_server
     CloudException.Reason.NOT_DAYMARK -> R.string.cloud_error_not_daymark
     CloudException.Reason.UNAUTHORIZED -> R.string.cloud_error_unauthorized
-    CloudException.Reason.REGISTRATION_DENIED -> R.string.cloud_error_registration
     CloudException.Reason.SERVER_FULL -> R.string.cloud_error_full
     CloudException.Reason.RATE_LIMITED -> R.string.cloud_error_rate
     CloudException.Reason.TOO_LARGE -> R.string.cloud_error_too_large
@@ -113,7 +111,7 @@ class CloudSyncViewModel(application: Application) : AppViewModel(application) {
         }
     }
 
-    fun create(server: String, registrationKey: String) = setup { cloud.createAccount(server, registrationKey) }
+    fun create(server: String) = setup { cloud.createAccount(server) }
     fun join(link: String) = setup { cloud.join(link) }
     fun syncNow() { viewModelScope.launch { cloud.syncNow() } }
     fun setAutoSync(on: Boolean) = launchSafely { cloud.setAutoSync(on) }
@@ -165,9 +163,8 @@ private fun Hint(text: String) {
 }
 
 @Composable
-private fun SetupContent(busy: Boolean, onCreate: (server: String, registrationKey: String) -> Unit, onJoin: (link: String) -> Unit) {
+private fun SetupContent(busy: Boolean, onCreate: (server: String) -> Unit, onJoin: (link: String) -> Unit) {
     var server by remember { mutableStateOf("") }
-    var registrationKey by remember { mutableStateOf("") }
     var link by remember { mutableStateOf("") }
     Hint(stringResource(R.string.cloud_intro))
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp))
@@ -179,23 +176,20 @@ private fun SetupContent(busy: Boolean, onCreate: (server: String, registrationK
             value = server,
             onValueChange = { server = it.take(200) },
             label = { Text(stringResource(R.string.cloud_server)) },
-            placeholder = { Text("sync.example.com") },
+            placeholder = { Text("203.0.113.10:8083") },
             singleLine = true,
             enabled = !busy,
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
         )
-        OutlinedTextField(
-            value = registrationKey,
-            onValueChange = { registrationKey = it.take(200) },
-            label = { Text(stringResource(R.string.cloud_registration_key)) },
-            singleLine = true,
-            enabled = !busy,
-            visualTransformation = PasswordVisualTransformation(),
-            modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-        )
-        Button(onClick = { onCreate(server, registrationKey) }, enabled = !busy && server.isNotBlank()) {
+        if (!server.trim().startsWith("https://", ignoreCase = true)) {
+            Text(
+                stringResource(R.string.cloud_http_warning),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+        Button(onClick = { onCreate(server) }, enabled = !busy && server.isNotBlank()) {
             Text(stringResource(R.string.cloud_create_button))
         }
     }
@@ -229,6 +223,13 @@ private fun ConnectedContent(current: CloudState, status: CloudStatus, busy: Boo
     AppCard(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(link.server.substringAfter("://"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            if (link.server.startsWith("http://")) {
+                Text(
+                    stringResource(R.string.cloud_http_warning),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
             when (status) {
                 CloudStatus.Working -> {
                     Text(stringResource(R.string.cloud_working), style = MaterialTheme.typography.bodyMedium)

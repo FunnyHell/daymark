@@ -7,6 +7,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -84,9 +85,9 @@ class HttpCloudTransportTest {
 
     @Test
     fun infoIsParsedAndForeignServersAreRefused() = runTest {
-        handler = { it.reply(200, """{"name":"daymark-server","version":"1.0","apiVersion":1,"registrationKeyRequired":true,"maxSnapshotBytes":99}""") }
+        handler = { it.reply(200, """{"name":"daymark-server","version":"1.0","apiVersion":1,"maxSnapshotBytes":99}""") }
         val info = HttpCloudTransport().info(base)
-        assertTrue(info.registrationKeyRequired)
+        assertEquals("1.0", info.version)
         assertEquals(99L, info.maxSnapshotBytes)
 
         handler = { it.reply(200, """{"name":"nginx"}""") }
@@ -94,16 +95,14 @@ class HttpCloudTransportTest {
     }
 
     @Test
-    fun registrationSendsTheKeyAndMapsRefusals() = runTest {
+    fun registrationSendsNoKeyAndMapsRefusals() = runTest {
         handler = { it.reply(201, """{"accountId":"${"a".repeat(32)}","token":"tok"}""") }
-        val reg = HttpCloudTransport().register(base, "  letmein ")
+        val reg = HttpCloudTransport().register(base)
         assertEquals("tok", reg.token)
-        assertEquals("letmein", seen.last().third["x-registration-key"])
+        assertFalse(seen.last().third.containsKey("x-registration-key"))
 
-        handler = { it.reply(403, """{"error":"registration_key_required"}""") }
-        assertEquals(CloudException.Reason.REGISTRATION_DENIED, assertThrows(CloudException::class.java) { kotlinx.coroutines.runBlocking { HttpCloudTransport().register(base, null) } }.reason)
         handler = { it.reply(403, """{"error":"account_limit"}""") }
-        assertEquals(CloudException.Reason.SERVER_FULL, assertThrows(CloudException::class.java) { kotlinx.coroutines.runBlocking { HttpCloudTransport().register(base, null) } }.reason)
+        assertEquals(CloudException.Reason.SERVER_FULL, assertThrows(CloudException::class.java) { kotlinx.coroutines.runBlocking { HttpCloudTransport().register(base) } }.reason)
     }
 
     @Test

@@ -948,7 +948,7 @@ Requirements:
 
 \- Do not introduce mandatory registration.
 
-\- Do not introduce an external backend without explicit approval.
+\- Do not introduce an external backend without explicit approval. (Approved once: the optional end-to-end encrypted sync server of ADR-044; the app must still work fully without it.)
 
 \- Treat medication information and exported backups as sensitive.
 

@@ -3,6 +3,7 @@ package io.github.funnyhell.daymark
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import io.github.funnyhell.daymark.platform.cloud.CloudSyncWorker
 import io.github.funnyhell.daymark.platform.work.MaintenanceWorker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -22,9 +23,11 @@ class DaymarkApplication : Application() {
         container.notifier.createChannels()
         io.github.funnyhell.daymark.module.ModuleRegistry.all.forEach { it.onAppStart(this) }
         MaintenanceWorker.schedule(this)
+        CloudSyncWorker.schedule(this)
         appScope.launch { container.reminders.runCheck() }
         registerActivityLifecycleCallbacks(ForegroundTracker { visible ->
             if (visible) container.syncCoordinator.onForeground() else container.syncCoordinator.onBackground()
+            if (visible) container.cloud.onForeground()
             if (visible) {
                 appScope.launch {
                     val settings = container.settings.current()

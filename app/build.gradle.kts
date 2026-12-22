@@ -16,7 +16,7 @@ android {
         targetSdk = 35
         // CI numbers every build, so a newer APK installs as an update over an older one.
         versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
-        versionName = "0.1.0"
+        versionName = System.getenv("DAYMARK_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

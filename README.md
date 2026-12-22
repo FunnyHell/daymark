@@ -59,6 +59,11 @@ Daymark records what you enter and reminds you at the times you choose. It does 
 - Overall activity heatmap, this/last week and month summaries, per-habit table, 14-day charts for amount habits.
 - Medication adherence counts (taken/skipped/missed) for 7 and 30 days and a full event log.
 
+**Cloud sync (your own server)**
+- Run the server once (docs/DEPLOY.md: `deploy/server`, one script, a Docker image that updates itself from this repository). Then Settings → Cloud sync: enter the server address (and the registration key) and tap Create. On the other device open the same screen on the first one, Share link, and paste it on the second under "Already have an account?".
+- Data is merged the same way as Wi-Fi sync, so a dose taken on two devices counts once. Sync runs on the button, shortly after changes, when the app opens and a few times a day in the background.
+- The link contains the key to your data: send it only to your own devices. Without any link the cloud copy cannot be read, not even by the server's owner.
+
 **Sync between devices**
 - Settings → Sync devices. First time: on one device tap Show code, on the other pick it under the nearby devices (or enter its IP:port) and type the code. After that the devices are paired: tap Sync, or leave "Sync automatically" on and they sync whenever Daymark is open on both. Both devices must be on the same Wi-Fi. Data is merged on both; settings stay per device.
 - Merge rules: the later edit of a habit or medication wins, history from both devices is kept, deletions are applied on both, and a dose marked on both devices counts once (stock too).
@@ -146,7 +151,7 @@ Please report the results (or anything odd) so they can be recorded in `docs/DEV
 
 ## Data and privacy
 
-All data is stored locally in a Room database on the device. Nothing is sent to any server. The only network use is device sync, which talks directly to your other device on the same Wi-Fi (this is why Android lists the network permission). Android cloud backup of app data is disabled because the data is sensitive; use Export to keep a copy. Exported files contain medication and routine history — store them privately.
+All data is stored locally in a Room database on the device. Nothing is sent anywhere unless you set up sync: device sync talks directly to your other device on the same Wi-Fi, and cloud sync (optional, off by default) talks only to a server you run yourself. Cloud data is compressed and encrypted on the phone with a key that never leaves your devices; the server stores an unreadable copy (this is why Android lists the network permission). Android cloud backup of app data is disabled because the data is sensitive; use Export to keep a copy. Exported files contain medication and routine history — store them privately.
 
 ## Product name
 

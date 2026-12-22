@@ -58,6 +58,7 @@ import io.github.funnyhell.daymark.ui.onboarding.OnboardingScreen
 import io.github.funnyhell.daymark.ui.settings.BackupSettingsScreen
 import io.github.funnyhell.daymark.ui.settings.RemindersSettingsScreen
 import io.github.funnyhell.daymark.ui.settings.SettingsScreen
+import io.github.funnyhell.daymark.ui.sync.CloudSyncScreen
 import io.github.funnyhell.daymark.ui.sync.SyncScreen
 import io.github.funnyhell.daymark.module.ModuleHost
 import io.github.funnyhell.daymark.module.ModuleIcon
@@ -77,6 +78,7 @@ import kotlinx.coroutines.launch
 private object Routes {
     const val SETTINGS = "settings"
     const val SYNC = "sync"
+    const val CLOUD = "settings/cloud"
     const val REMINDERS = "settings/reminders"
     const val BACKUP = "settings/backup"
     const val MODULES = "settings/modules"
@@ -115,6 +117,7 @@ fun DaymarkRoot(onboardingDone: Boolean) {
         NavHost(nav, startDestination = "main") {
             composable("main") { MainTabs(navigator, showMessage) }
             composable(Routes.SYNC) { entry -> SyncScreen(onBack = { nav.popFrom(entry) }) }
+            composable(Routes.CLOUD) { entry -> CloudSyncScreen(onBack = { nav.popFrom(entry) }) }
             composable(Routes.REMINDERS) { entry -> RemindersSettingsScreen(onBack = { nav.popFrom(entry) }, showMessage = showMessage) }
             composable(Routes.BACKUP) { entry -> BackupSettingsScreen(onBack = { nav.popFrom(entry) }, showMessage = showMessage) }
             composable(Routes.MODULES) { entry -> ModulesScreen(onBack = { nav.popFrom(entry) }, onOpen = { nav.navigate(it) }) }
@@ -176,6 +179,7 @@ private fun SettingsRoot(onBack: () -> Unit, showMessage: suspend (UiMessage) ->
             onOpenReminders = { onOpen(Routes.REMINDERS) },
             onOpenBackup = { onOpen(Routes.BACKUP) },
             onOpenSync = { onOpen(Routes.SYNC) },
+            onOpenCloud = { onOpen(Routes.CLOUD) },
             onOpenModules = { onOpen(Routes.MODULES) },
             onOpenTabs = { onOpen(Routes.TABS) },
         )

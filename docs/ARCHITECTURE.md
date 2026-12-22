@@ -742,7 +742,7 @@ For phone-to-watch communication, evaluate the Wear OS Data Layer API when a Wea
 
 
 
-For phone-to-tablet synchronization, evaluate direct local-network or nearby-device communication separately. Do not introduce a cloud backend without explicit approval.
+For phone-to-tablet synchronization, evaluate direct local-network or nearby-device communication separately. A cloud backend is limited to the optional end-to-end encrypted snapshot server of ADR-044 (`server/`); anything beyond that needs explicit approval.
 
 
 
@@ -880,3 +880,14 @@ ui/home/       Home screen (sections of enabled modules, earlier days) and its e
 ```
 
 The shell (`ui/DaymarkRoot`) builds the bottom bar from Home, the tabs of enabled modules, History and Settings, and registers the screens of all modules. `ReminderEngine` merges module reminders into its single alarm. Contributor guide: docs/MODULES.md.
+
+## 16. Cloud sync (ADR-044)
+
+```
+phone A ──encrypt(AES-GCM, key on devices)──► server: snapshot.bin + revision ◄── phone B
+   download → SyncRepository.applyRemote (SyncMerger) → upload If-Match: "<revision>"   (412 → repeat, ≤ 5 times)
+```
+
+- App: `data/cloud` (`CloudLink` link format and address rules, `CloudCrypto`, `CloudTransport` + `HttpCloudTransport`, `CloudSyncEngine`, `CloudAccountStore`), `platform/cloud` (`CloudSyncCoordinator` triggers and status, `CloudSyncWorker`), `ui/sync/CloudSyncScreen`.
+- Server: `server/internal/store` (one directory per account, atomic file writes, token stored as a hash), `server/internal/api` (HTTP, limits), `server/cmd/daymark-server`. Operation: docs/DEPLOY.md.
+- The merge logic stays on the device and is shared with Wi-Fi sync; the server has no knowledge of habits or medications.

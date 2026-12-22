@@ -1247,3 +1247,34 @@ Routines consist of steps ("brush teeth ×2, shower"), and some lists are weekly
 
 **Consequences.** Builds up to run 55 cannot be updated in place; one more reinstall with backup is needed, after which a key change cannot reach the phone unnoticed. Losing the Actions cache now stops publishing until the key is restored or replaced (with a new fingerprint and one reinstall).
 
+## ADR-044 — Cloud sync through the user's own server, end-to-end encrypted
+
+**Status:** Accepted (2026-12-22). Supersedes the "no cloud backend" constraint of ADR-009 for this optional feature only.
+
+**Context.** Device sync (ADR-030, ADR-033) works only on one Wi-Fi with both devices open. The owner asked for sync through a server they run, delivered as a Docker container that updates itself from the repository. CLAUDE.md required explicit approval for any backend; this is that approval. The core product requirement stays: the app works without an account and without a network.
+
+**Options considered.**
+1. A server with a real data model (habits, doses, events as rows) and per-record sync. It needs server-side merge rules for medication events and stock, duplicating `SyncMerger`, and the server would see medication data.
+2. A server that stores one **opaque encrypted snapshot** per account; the app merges on the device with the existing `SyncMerger`.
+3. Third-party cloud (Drive, Firebase). Rejected: an account with a vendor and data visible to it.
+
+**Decision.** Option 2.
+- The server (`server/`, Go standard library only, files on disk) stores `snapshot.bin` and a revision per account and cannot read it: the app compresses and encrypts it with AES-256-GCM using a key generated on the phone (`CloudCrypto`). The key is never sent to the server.
+- Accounts have no e-mail or password. Creating one returns an account id and a random token (stored as a SHA-256 hash). A device joins with a **sync link** (`daymark-sync://v1?server=…&id=…&token=…&key=…`) that the user copies from a device that is already connected; it contains the key, so the UI warns about it and the app never logs it.
+- A round is download → `SyncRepository.applyRemote` (the order-independent merge) → upload with `If-Match: "<revision>"` (compare-and-swap). A 412 starts the round again (at most 5 times), so a second device's upload is merged, never overwritten. Because the merge is repeatable and order-independent, running it often is safe.
+- Triggers: manual, 20 s after a local change (debounced, ignoring the changes a sync itself makes), app start/foreground when stale or after an error, WorkManager every 6 h with a network. A failed sync is not retried in a loop.
+- Transport security: https for any address; plain http only for local-network addresses (checked in `CloudLink.normalizeServer`), because Android's cleartext switch is global (`network_security_config.xml` allows it, the app enforces the narrower rule). Redirects are not followed.
+- Server protection: constant-time token check, per-address limits for failed logins (20 / 15 min) and registrations (5 / h), `REGISTRATION_KEY`, `MAX_ACCOUNTS`, `MAX_SNAPSHOT_BYTES`.
+- Delivery: GitHub Actions on every push to the main branch tests and publishes `ghcr.io/<owner>/daymark-server`; an `updater` container on the server pulls `latest` every 5 minutes (the pattern of the other projects). The same run builds and releases the APK (docs/DEPLOY.md).
+
+**Consequences.**
+- The server learns that an account exists, when it syncs and how large the snapshot is, not the content. Losing every device's link loses the key: the cloud copy is then unreadable (the phones still hold the data; Export remains the independent backup).
+- A snapshot is the whole data set, uploaded on every sync (compressed; small for personal data). Per-record sync would be a later optimization, not needed now.
+- Deleting data is merged as deletions (`deleted_records`); deleting the cloud account does not delete data on phones.
+- The app now uses the network for this feature (INTERNET was already declared for Wi-Fi sync). Without a configured account nothing is sent.
+- Workout notes and settings are still not synced (as with Wi-Fi sync).
+- Not verified: a sync between two real phones through a real server, battery effect of the 6-hour worker, behavior on a captive-portal network.
+
+#### Date
+
+2026-12-22

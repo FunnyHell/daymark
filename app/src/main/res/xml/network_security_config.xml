@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cloud sync may talk plain http to a server on the user's own network (home server, VPN). The app itself
+     refuses http for any other address (CloudLink.normalizeServer), and the data is end-to-end encrypted anyway. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

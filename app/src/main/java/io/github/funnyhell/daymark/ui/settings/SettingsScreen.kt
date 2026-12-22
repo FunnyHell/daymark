@@ -226,6 +226,7 @@ fun SettingsScreen(
     onOpenReminders: () -> Unit,
     onOpenBackup: () -> Unit,
     onOpenSync: () -> Unit,
+    onOpenCloud: () -> Unit,
     onOpenModules: () -> Unit,
     onOpenTabs: () -> Unit,
     vm: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory),
@@ -255,6 +256,7 @@ fun SettingsScreen(
         NavRow(stringResource(R.string.settings_modules), stringResource(R.string.settings_modules_short), onClick = onOpenModules)
         NavRow(stringResource(R.string.settings_tabs), stringResource(R.string.settings_tabs_short), onClick = onOpenTabs)
         NavRow(stringResource(R.string.settings_sync), stringResource(R.string.settings_sync_desc), onClick = onOpenSync)
+        NavRow(stringResource(R.string.settings_cloud), stringResource(R.string.settings_cloud_desc), onClick = onOpenCloud)
 
         SectionHeader(stringResource(R.string.settings_appearance))
         FlowRow(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

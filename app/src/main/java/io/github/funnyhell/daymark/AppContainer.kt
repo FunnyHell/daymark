@@ -4,6 +4,9 @@ import android.content.Context
 import io.github.funnyhell.daymark.data.backup.BackupRepository
 import io.github.funnyhell.daymark.data.sync.PairedDevices
 import io.github.funnyhell.daymark.data.sync.SyncRepository
+import io.github.funnyhell.daymark.data.cloud.CloudAccountStore
+import io.github.funnyhell.daymark.data.cloud.HttpCloudTransport
+import io.github.funnyhell.daymark.platform.cloud.CloudSyncCoordinator
 import io.github.funnyhell.daymark.platform.sync.SyncCoordinator
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.coroutineScope
@@ -48,6 +51,7 @@ class AppContainer(context: Context, scope: CoroutineScope) : DataChangeListener
         listener = this,
     )
     val syncCoordinator = SyncCoordinator(appContext, settings, sync, PairedDevices(appContext), time, scope)
+    val cloud = CloudSyncCoordinator(CloudAccountStore(appContext), HttpCloudTransport(), sync, time, scope)
     val notifier = Notifier(appContext, settings)
     val reminders = ReminderEngine(appContext, habits, medications, settings, notifier, time)
 
@@ -57,6 +61,7 @@ class AppContainer(context: Context, scope: CoroutineScope) : DataChangeListener
      * dose must be set even then.
      */
     override suspend fun onDataChanged(change: DataChange) = coroutineScope {
+        cloud.onLocalChange()
         launch { WidgetUpdater.updateAll(appContext) }
         when (change) {
             is DataChange.Medications -> {

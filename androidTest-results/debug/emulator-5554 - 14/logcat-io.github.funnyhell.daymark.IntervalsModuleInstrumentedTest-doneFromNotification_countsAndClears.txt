@@ -1,0 +1,405 @@
+12-22 21:16:38.136  4961  5010 I TestRunner: started: doneFromNotification_countsAndClears(io.github.funnyhell.daymark.IntervalsModuleInstrumentedTest)
+12-22 21:16:38.139  1148  1148 D CarrierSvcBindHelper: onPackageModified: com.google.android.gms
+12-22 21:16:38.140  1148  1486 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-22 21:16:38.148  4961  5010 I UiAutomationPermGranter: Permission: android.permission.POST_NOTIFICATIONS is already granted!
+12-22 21:16:38.165  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:38.207  1534  4145 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:38.232  1592  3566 W Icing   : No valid account for uploading user actions
+12-22 21:16:38.247  5201  5201 I s.messaging:rcs: Using CollectorTypeCC GC.
+12-22 21:16:38.248  5201  5201 W s.messaging:rcs: Unexpected CPU variant for x86: x86_64.
+12-22 21:16:38.248  5201  5201 W s.messaging:rcs: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-22 21:16:38.276   919  1004 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-22 21:16:38.292   546   889 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='io.github.funnyhell.daymark.debug, mAppProcessToken='null'}
+12-22 21:16:38.356  1534  4126 W .gms.persistent: Long monitor contention with owner lowpool[10] (4497) at void acea.execute(java.lang.Runnable)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0) waiters=0 in void acea.execute(java.lang.Runnable) for 229ms
+12-22 21:16:38.360  1760  1760 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.as.
+12-22 21:16:38.366  5201  5201 E s.messaging:rcs: Not starting debugger since process cannot load the jdwp agent.
+12-22 21:16:38.412  1592  2272 W gle.android.gms: Long monitor contention with owner highpool[3] (3043) at void asac.d()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2) waiters=0 in void asac.g(asae, long) for 160ms
+12-22 21:16:38.431  2915  3162 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-22 21:16:38.448  1093  1101 I rkstack.process: Background young concurrent copying GC freed 39781(2355KB) AllocSpace objects, 0(0B) LOS objects, 42% free, 3229KB/5575KB, paused 39us,22us total 138.775ms
+12-22 21:16:38.491  1592  4472 D TrafficStats: tagSocket(125) with statsTag=0x30001803, statsUid=-1
+12-22 21:16:38.493   546   654 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-22 21:16:38.494   919  1003 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-22 21:16:38.498   546   644 I RoleService: Granting default roles...
+12-22 21:16:38.499   922  3979 I PermissionControllerServiceImpl: Updating user sensitive for uid 10192
+12-22 21:16:38.509   546   569 W system_server: Long monitor contention with owner binder:546_9 (1019) at void com.android.server.wm.WindowManagerService.onAnimationFinished()(WindowManagerService.java:8599) waiters=0 in void com.android.server.wm.WindowAnimator.lambda$new$1(long) for 143ms
+12-22 21:16:38.510  1592  3043 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-22 21:16:38.512  1760  3346 I AiAiEcho: AppIndexer Package:[com.google.android.as] UserProfile:[0] Enabled:[true].
+12-22 21:16:38.520  1534  4145 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:38.522  1760  3346 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.as], userId:[0], reason:[package is updated.].
+12-22 21:16:38.546  1148  1148 D CarrierSvcBindHelper: onPackageModified: com.google.android.gms
+12-22 21:16:38.546  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:38.548  1148  1486 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-22 21:16:38.566  1148  1148 D CarrierSvcBindHelper: onPackageAdded: io.github.funnyhell.daymark.debug
+12-22 21:16:38.566  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:38.568  1148  1486 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-22 21:16:38.580  1592  3566 E native  : E0000 00:00:1797974198.580217    3566 document-store.cc:1358] Failed to update per-doc-data with usage report
+12-22 21:16:38.590  1592  3566 I Icing   : Usage reports ok 0, Failed Usage reports 1, indexed 0, rejected 0
+12-22 21:16:38.601  1148  1486 D ImsResolver: maybeAddedImsService, packageName: io.github.funnyhell.daymark.debug
+12-22 21:16:38.602   922  3979 I PermissionControllerServiceImpl: Updating user sensitive for uid 10154
+12-22 21:16:38.603   919  1003 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-22 21:16:38.610  4529  4644 I BugleRcsProvisioning: BugleSystemBindingManager: onBuglePhenotypeFlagChanged
+12-22 21:16:38.613  1148  1148 D CarrierSvcBindHelper: onPackageModified: com.google.android.contacts
+12-22 21:16:38.613  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:38.617  4529  4644 I BugleTransport: onBuglePhenotypeFlagChanged: kicking off updateActiveTransport
+12-22 21:16:38.623  1148  1486 D ImsResolver: maybeAddedImsService, packageName: com.google.android.contacts
+12-22 21:16:38.623  1148  1148 D CarrierSvcBindHelper: onPackageAdded: io.github.funnyhell.daymark.debug.test
+12-22 21:16:38.623  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:38.623  4529  4617 I BugleRcsEngine: [43] bptz.run: SystemBindingManager: SystemBinding enabled: true
+12-22 21:16:38.623  4529  4617 I BugleRcsEngine: [43] bpua.b: System Binding updated
+12-22 21:16:38.625  4529  4647 W BugleAction: Null config in BugleSharedPrefs
+12-22 21:16:38.625  4529  4647 W BugleAction: Failed to get msisdn from Bugle
+12-22 21:16:38.629  4529  4645 I BugleRcsEngine: [55] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-22 21:16:38.630  4529  4645 W BugleRcsEngine: [55] bpxc.w: Unable to send diagnostic log
+12-22 21:16:38.630  4529  4647 W BugleAction: Failed to get msisdn from RcsProfileService
+12-22 21:16:38.630  4529  4647 W BugleAction: cksi: Jibe SDK Service not available. Is the Jibe SDK service running? Did you call connect() and wait for the notification before calling an API function?
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at cksa.b(PG:2)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at com.google.android.rcs.client.profile.RcsProfileService.g(PG:1)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at com.google.android.rcs.client.profile.RcsProfileService.getMsisdn(PG:3)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at awsw.aj(PG:17)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at awsw.z(PG:2)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at aule.k(PG:1)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at aulc.call(Unknown Source:2)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at cnsg.a(PG:1)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at cnpm.a(PG:3)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at ctfv.a(PG:1)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at ctet.run(PG:4)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at ctfx.run(PG:1)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at bxfd.run(PG:1)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at bxef.run(PG:2)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at java.lang.Thread.run(Thread.java:1012)
+12-22 21:16:38.630  4529  4647 W BugleAction: 	at bxfj.run(PG:5)
+12-22 21:16:38.635  4529  4629 W BugleRcsEngine: [47] bpxc.w: Unable to send diagnostic log
+12-22 21:16:38.635  4529  4647 W BugleAction: No default number, returning empty msisdn
+12-22 21:16:38.637  1148  1486 D ImsResolver: maybeAddedImsService, packageName: io.github.funnyhell.daymark.debug.test
+12-22 21:16:38.644  1148  1148 D CarrierSvcBindHelper: onPackageModified: com.google.android.googlequicksearchbox
+12-22 21:16:38.644  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:38.655  1148  1486 D ImsResolver: maybeAddedImsService, packageName: com.google.android.googlequicksearchbox
+12-22 21:16:38.656  1148  1148 D CarrierSvcBindHelper: onPackageModified: io.github.funnyhell.daymark.debug
+12-22 21:16:38.656  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:38.683   546   654 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-22 21:16:38.683  4529  4630 I BugleTransport: isChatAvailable: RcsAvailability is DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
+12-22 21:16:38.684  4529  4647 I BugleTransport: updateActiveTransport: refreshing chat transport
+12-22 21:16:38.684  4529  4647 I BugleRcsEngine: [57] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-22 21:16:38.684  4529  4647 I BugleTransport: refreshChatTransport: isChatAvailable: false, enabledTransport: 1, configuration: <empty>
+12-22 21:16:38.700  5201  5201 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10131; state: ENABLED
+12-22 21:16:38.700  5201  5201 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10131; state: ENABLED
+12-22 21:16:38.705  4529  4630 I RcsClientLib: Connecting RcsEngineLifecycleService
+12-22 21:16:38.706  4529  4630 W RcsClientLib: No CS.apk RCS service found. Is RCS running in Bugle?
+12-22 21:16:38.718  4529  4630 I RcsClientLib: shouldUseCarrierServicesJibeService: false, CarrierServices rcs service found: false
+12-22 21:16:38.748  1706  1732 I .apps.wellbeing: Background concurrent copying GC freed 135624(6792KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 5834KB/11MB, paused 40us,15us total 150.109ms
+12-22 21:16:38.767  1148  1148 D CarrierSvcBindHelper: onPackageModified: com.google.android.apps.messaging
+12-22 21:16:38.770  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:38.774  1148  1486 D ImsResolver: maybeAddedImsService, packageName: io.github.funnyhell.daymark.debug
+12-22 21:16:38.780  1148  1148 D CarrierSvcBindHelper: onPackageModified: com.google.android.googlequicksearchbox
+12-22 21:16:38.781  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:38.781  1148  1486 D ImsResolver: maybeAddedImsService, packageName: com.google.android.apps.messaging
+12-22 21:16:38.788  2915  2915 I PhenotypeBackgroundRecv: Skipping com.google.android.dialer.directboot#com.google.android.dialer which doesn't use ProcessStable flags.
+12-22 21:16:38.798  1592  1592 I NearbySharing: SharingTileService destroyed [CONTEXT service_id=194 ]
+12-22 21:16:38.801   919  1003 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-22 21:16:38.801   919  1003 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-22 21:16:38.803   919  1003 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-22 21:16:38.803   919  1003 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-22 21:16:38.803   919  1003 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-22 21:16:38.803  5201  5201 D nativeloader: Configuring clns-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=34, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltBugle/lib/x86_64:/product/priv-app/PrebuiltBugle/PrebuiltBugle.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.apps.messaging
+12-22 21:16:38.804   919  1003 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-22 21:16:38.804   919  1003 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-22 21:16:38.804  5201  5201 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-22 21:16:38.804  5201  5201 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-22 21:16:38.804   919  1003 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-22 21:16:38.804   919  1003 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-22 21:16:38.804   919  1003 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-22 21:16:38.805   919  1003 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-22 21:16:38.815  5146  5146 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@bcf6508
+12-22 21:16:38.834  5201  5201 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-22 21:16:38.834  5201  5201 D nativeloader: Configuring product-clns-7 for unbundled product apk /product/priv-app/PrebuiltBugle/PrebuiltBugle.apk. target_sdk_version=34, uses_libraries=, library_path=/product/priv-app/PrebuiltBugle/lib/x86_64:/product/priv-app/PrebuiltBugle/PrebuiltBugle.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.apps.messaging:/product/lib64:/system/product/lib64
+12-22 21:16:38.835  5201  5201 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-22 21:16:38.835   546  2132 W InputManager-JNI: Input channel object '3465b5c io.github.funnyhell.daymark.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-22 21:16:38.847  1148  1183 W System  : A resource failed to call AbstractCursor.close.
+12-22 21:16:38.847  1148  1183 W System  : A resource failed to call AbstractCursor.close.
+12-22 21:16:38.847  1148  1183 W System  : A resource failed to call AbstractCursor.close.
+12-22 21:16:38.847  1148  1183 W System  : A resource failed to call AbstractCursor.close.
+12-22 21:16:38.854  1148  1148 D CarrierSvcBindHelper: onPackageModified: io.github.funnyhell.daymark.debug
+12-22 21:16:38.854  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:38.855  1148  1486 D ImsResolver: maybeAddedImsService, packageName: com.google.android.googlequicksearchbox
+12-22 21:16:38.884  1592  3566 W Icing   : No valid account for uploading user actions
+12-22 21:16:38.921  1592  3566 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-22 21:16:38.922  5201  5201 V GraphicsEnvironment: Currently set values for:
+12-22 21:16:38.922  5201  5201 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-22 21:16:38.922  5201  5201 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-22 21:16:38.922  5201  5201 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.apps.messaging: false
+12-22 21:16:38.922  5201  5201 V GraphicsEnvironment: com.google.android.apps.messaging is not listed in per-application setting
+12-22 21:16:38.922  5201  5201 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-22 21:16:38.924  1592  4471 E WorkSourceUtil: Could not find package: com.google.android.gms.westworld
+12-22 21:16:38.926  5201  5201 I MultiDex: Installing application
+12-22 21:16:38.926  5201  5201 I MultiDex: VM with version 2.1.0 has multidex support
+12-22 21:16:38.926  5201  5201 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+12-22 21:16:38.943  4529  4630 I BugleRcsProvisioning: BugleSystemBindingManager: onBuglePhenotypeFlagChanged
+12-22 21:16:38.945  4529  4630 I BugleTransport: onBuglePhenotypeFlagChanged: kicking off updateActiveTransport
+12-22 21:16:38.948  4529  4647 W BugleRcsEngine: [57] bpxc.w: Unable to send diagnostic log
+12-22 21:16:38.950  4529  4644 W BugleAction: Null config in BugleSharedPrefs
+12-22 21:16:38.950  4529  4644 W BugleAction: Failed to get msisdn from Bugle
+12-22 21:16:38.950  4529  4644 W BugleAction: Failed to get msisdn from RcsProfileService
+12-22 21:16:38.950  4529  4644 W BugleAction: cksi: Jibe SDK Service not available. Is the Jibe SDK service running? Did you call connect() and wait for the notification before calling an API function?
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at cksa.b(PG:2)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at com.google.android.rcs.client.profile.RcsProfileService.g(PG:1)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at com.google.android.rcs.client.profile.RcsProfileService.getMsisdn(PG:3)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at awsw.aj(PG:17)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at awsw.z(PG:2)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at aule.k(PG:1)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at aulc.call(Unknown Source:2)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at cnsg.a(PG:1)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at cnpm.a(PG:3)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at ctfv.a(PG:1)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at ctet.run(PG:4)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at ctfx.run(PG:1)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at bxfd.run(PG:1)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at bxef.run(PG:2)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at java.lang.Thread.run(Thread.java:1012)
+12-22 21:16:38.950  4529  4644 W BugleAction: 	at bxfj.run(PG:5)
+12-22 21:16:38.950  4529  4647 I BugleRcsEngine: [57] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-22 21:16:38.955  4529  4982 I BugleTransport: isChatAvailable: RcsAvailability is DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
+12-22 21:16:38.968  4529  4644 W BugleAction: No default number, returning empty msisdn
+12-22 21:16:38.968  4529  4982 I BugleTransport: updateActiveTransport: refreshing chat transport
+12-22 21:16:38.969  4529  4982 I BugleRcsEngine: [70] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-22 21:16:38.969  4529  4982 I BugleTransport: refreshChatTransport: isChatAvailable: false, enabledTransport: 1, configuration: <empty>
+12-22 21:16:38.969  1592  3566 I Icing   : updateResources: need to parse arkh{com.google.android.gms}
+12-22 21:16:38.979   546   546 D FlashNotifController: requestStartFlashNotification
+12-22 21:16:38.979   546   546 I FlashNotifController: startFlashNotification: type=1, tag=android
+12-22 21:16:38.979   546   546 D FlashNotifController: Flash notification is disabled
+12-22 21:16:38.987  5201  5201 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10131; state: ENABLED
+12-22 21:16:38.987  4529  4982 I RcsClientLib: Connecting RcsEngineLifecycleService
+12-22 21:16:39.006  4378  4699 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+12-22 21:16:39.011  4529  4617 I BugleRcsEngine: [43] bptz.run: SystemBindingManager: SystemBinding enabled: true
+12-22 21:16:39.011  4529  4617 I BugleRcsEngine: [43] bpua.b: System Binding updated
+12-22 21:16:39.011  4529  4645 W BugleRcsEngine: [55] bpxc.w: Unable to send diagnostic log
+12-22 21:16:39.014  4529  4982 W RcsClientLib: No CS.apk RCS service found. Is RCS running in Bugle?
+12-22 21:16:39.019  4529  4982 I RcsClientLib: shouldUseCarrierServicesJibeService: false, CarrierServices rcs service found: false
+12-22 21:16:39.021  5201  5227 W s.messaging:rcs: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+12-22 21:16:39.021  5201  5227 W s.messaging:rcs: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-22 21:16:39.021  5201  5227 W s.messaging:rcs: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-22 21:16:39.044  1148  1148 D CarrierSvcBindHelper: onPackageModified: com.google.android.gm
+12-22 21:16:39.057  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:39.060  1148  1486 D ImsResolver: maybeAddedImsService, packageName: io.github.funnyhell.daymark.debug
+12-22 21:16:39.095  4378  4378 I PhenotypeBackgroundRecv: Skipping assistant_auto_tng_libraries_user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-22 21:16:39.118  1760  2193 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-22 21:16:39.119  1760  2193 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-22 21:16:39.126  5201  5201 I cjbs    : SslGuard completed installation.
+12-22 21:16:39.134  4378  4378 I PhenotypeBackgroundRecv: Skipping com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-22 21:16:39.147  4378  4378 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.gsa.pcp.user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-22 21:16:39.161   919  1004 D EGL_emulation: app_time_stats: avg=2411.42ms min=20.07ms max=11067.12ms count=5
+12-22 21:16:39.181  5201  5201 I Bugle   : BugleApplicationBase: Bugle version: messages.android_20230529_03_rc01_alldpi.x86_64.phone
+12-22 21:16:39.188  1148  1148 D CarrierSvcBindHelper: onPackageModified: com.google.android.apps.wellbeing
+12-22 21:16:39.188  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:39.188  1148  1486 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gm
+12-22 21:16:39.191   546   635 W system_server: Long monitor contention with owner android.bg (576) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=0 in android.os.Message android.os.MessageQueue.next() for 249ms
+12-22 21:16:39.194  1760  1760 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.gms.
+12-22 21:16:39.196  1760  3394 I AiAiEcho: AppIndexer Package:[com.google.android.gms] UserProfile:[0] Enabled:[true].
+12-22 21:16:39.196  1760  3394 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.gms], userId:[0], reason:[package is updated.].
+12-22 21:16:39.216  1148  1148 D CarrierSvcBindHelper: onPackageModified: com.google.android.contacts
+12-22 21:16:39.216  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:39.240  1148  1486 D ImsResolver: maybeAddedImsService, packageName: com.google.android.apps.wellbeing
+12-22 21:16:39.255   546   889 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10193, mPackageName='io.github.funnyhell.daymark.debug.test, mAppProcessToken='null'}
+12-22 21:16:39.263  1999  2750 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-22 21:16:39.267   546   654 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-22 21:16:39.275   922  3979 I PermissionControllerServiceImpl: Updating user sensitive for uid 10193
+12-22 21:16:39.277  1148  1486 D ImsResolver: maybeAddedImsService, packageName: com.google.android.contacts
+12-22 21:16:39.292  1534  5240 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:39.322  1999  2508 I A       : GMSCore Auth returned 0 accounts.
+12-22 21:16:39.322  1999  2508 I A       : GoogleOwnersProvider returned 0 accounts.
+12-22 21:16:39.329  4529  4615 I Bugle   : RcsAvailabilityUtilForProvisioningEngineV2: onCsLibPhenotypeUpdated
+12-22 21:16:39.329  4529  4615 I BugleRcsProvisioning: RcsProvisioningTrigger: onCsLibPhenotypeUpdated, enableProvisioningTaskInBugle = true
+12-22 21:16:39.330  4529  4615 I BugleRcsProvisioning: RcsProvisioningTrigger: updateRcsAvailability : hint = CSLIB_PHENOTYPE_UPDATE
+12-22 21:16:39.333  4529  4615 I Bugle   : RcsAvailabilityUtilForProvisioningEngineV2: updateAvailabilityAsync, hint: CSLIB_PHENOTYPE_UPDATE
+12-22 21:16:39.333  4529  4615 I Bugle   : RcsAvailabilityUtilForProvisioningEngineV2: swapAvailabilityUpdater, provisioningTaskInBugle: true, activeRcsAvailabilityUpdater: awuh
+12-22 21:16:39.333  4529  4615 I BugleRcsProvisioning: RcsAvailabilityUpdaterLocal: updateAvailabilityAsync: scheduling updateRcsAvailability call, hint: CSLIB_PHENOTYPE_UPDATE, enableWelcomePopupWithoutGoogleTos: false, reshowSuccessPopup: false
+12-22 21:16:39.333  4529  4615 I BugleRcsProvisioning: scheduleProvisioning using legacy code path
+12-22 21:16:39.333  4529  4615 W BugleRcsEngine: [42] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+12-22 21:16:39.333  4529  4615 I BugleRcsProvisioning: RcsProvisioningTrigger: DR is active, initializing DR provisioning. DUAL_REG
+12-22 21:16:39.334  4529  4982 W BugleRcsEngine: [70] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+12-22 21:16:39.335  4529  4982 I BugleRcsEngine: [70] zzm.run: Skipping provisioning scheduling since RCS is disabled
+12-22 21:16:39.343  1534  1534 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.tapandpay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-22 21:16:39.345  4529  4644 W BugleRcsEngine: [54] bpxc.w: Unable to send diagnostic log
+12-22 21:16:39.346  1592  1592 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-22 21:16:39.350  2937  2937 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.search.device#com.google.android.tts which doesn't use ProcessStable flags.
+12-22 21:16:39.351  1592  3566 W Icing   : No valid account for uploading user actions
+12-22 21:16:39.351  4529  4630 W BugleRcsEngine: [48] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+12-22 21:16:39.351  4529  4630 I BugleRcsProvisioning: RcsAvailabilityUpdaterLocal: RcsAvailability configuration availability and enabled status: simId: redacted-pii:sim_id[chars:20,last3:897], SipConnectionType: DUAL_REG, isConfigurationAvailableAndEnabled: false
+12-22 21:16:39.352  4529  4630 I BugleRcsProvisioning: RcsAvailabilityUpdaterLocal: updateRcsAvailability, currentAvailability: 2, newAvailability: 2, hint: CSLIB_PHENOTYPE_UPDATE
+12-22 21:16:39.354  4961  5025 I DaymarkReminders: Next alarm at 2026-12-23T00:01:00Z (in 164 min, reminder=false)
+12-22 21:16:39.356  4529  4615 I BugleRcsEngine: [42] bptz.run: SystemBindingManager: SystemBinding enabled: true
+12-22 21:16:39.356  4529  4615 I BugleRcsEngine: [42] bpua.b: System Binding updated
+12-22 21:16:39.357  4529  4647 W BugleRcsEngine: [57] bpxc.w: Unable to send diagnostic log
+12-22 21:16:39.358  4529  4644 I BugleRcsProvisioning: RcsProvisioningTrigger: onRcsAvailabilityUpdate : availability is updated to RCS is disabled for this carrier by Google, lastAvailability is null, simId hash = -2172881171181876214, simId = redacted-pii:sim_id[chars:20,last3:897], isPev3Enabled = true
+12-22 21:16:39.361   546   644 I RoleService: Granting default roles...
+12-22 21:16:39.364  4529  4644 I BugleRcsEngine: [54] brle.i: RcsProvisioningManager: Receive onRcsAvailabilityUpdate, SIM = redacted-pii:sim_id[chars:20,last3:897], availability = RcsAvailability{mAvailability=DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)}
+12-22 21:16:39.365  4529  4644 I BugleRcsProvisioning: RcsProvisioningTrigger: onRcsAvailabilityUpdate : isPreviousDisabled = true, isCurrentDisabled = true, config[simId:redacted-pii:sim_id[chars:20,last3:897]] = [Type: 0, Version: 0, Validity: 0, Last updated: 0, Remaining validity: 0, Reconfiguration requested: false, Messaging technology: SIMPLE_IM, rcsVolteSingleRegistration: false], hasToken: false, isValidAndUpdated: false
+12-22 21:16:39.367  4529  4630 I BugleTransport: onRcsAvailabilityUpdate: kicking off updateActiveTransport for simId:redacted-pii:sim_id[chars:20,last3:897]
+12-22 21:16:39.367  4529  4630 I BugleRcsEngine: [48] brku.a: RcsProvisioningManager: AvailabilityObserver.onUpdate : Notify RcsAvailabilityListener bbob@dd42342 onRcsAvailabilityUpdate, SIM = redacted-pii:sim_id[chars:20,last3:897], availability = 2
+12-22 21:16:39.368  4529  4982 W BugleAction: Null config in BugleSharedPrefs
+12-22 21:16:39.368  4529  4982 W BugleAction: Failed to get msisdn from Bugle
+12-22 21:16:39.369  4529  4982 W BugleAction: Failed to get msisdn from RcsProfileService
+12-22 21:16:39.369  4529  4982 W BugleAction: cksi: Jibe SDK Service not available. Is the Jibe SDK service running? Did you call connect() and wait for the notification before calling an API function?
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at cksa.b(PG:2)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at com.google.android.rcs.client.profile.RcsProfileService.g(PG:1)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at com.google.android.rcs.client.profile.RcsProfileService.getMsisdn(PG:3)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at awsw.aj(PG:17)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at awsw.z(PG:2)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at aule.k(PG:1)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at aulc.call(Unknown Source:2)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at cnsg.a(PG:1)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at cnpm.a(PG:3)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at ctfv.a(PG:1)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at ctet.run(PG:4)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at ctfx.run(PG:1)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at bxfd.run(PG:1)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at bxef.run(PG:2)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at java.lang.Thread.run(Thread.java:1012)
+12-22 21:16:39.369  4529  4982 W BugleAction: 	at bxfj.run(PG:5)
+12-22 21:16:39.369  4529  4647 I BugleRcsEngine: [57] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-22 21:16:39.370  4529  4630 I BugleTransport: isChatAvailable: RcsAvailability is DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
+12-22 21:16:39.372  1148  1148 D CarrierSvcBindHelper: onPackageModified: com.google.android.apps.messaging
+12-22 21:16:39.372  1148  1148 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 21:16:39.377  4529  4982 W BugleAction: No default number, returning empty msisdn
+12-22 21:16:39.377  4529  4644 I BugleTransport: updateActiveTransport: refreshing chat transport
+12-22 21:16:39.377  4529  4644 I BugleRcsEngine: [54] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-22 21:16:39.377  4529  4644 I BugleTransport: refreshChatTransport: isChatAvailable: false, enabledTransport: 1, configuration: <empty>
+12-22 21:16:39.379  4529  4982 I RcsClientLib: Connecting RcsEngineLifecycleService
+12-22 21:16:39.380  4529  4982 W RcsClientLib: No CS.apk RCS service found. Is RCS running in Bugle?
+12-22 21:16:39.380  4529  4982 I RcsClientLib: shouldUseCarrierServicesJibeService: false, CarrierServices rcs service found: false
+12-22 21:16:39.383   546   654 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-22 21:16:39.388   922  3979 I PermissionControllerServiceImpl: Updating user sensitive for uid 10132
+12-22 21:16:39.391   919  1003 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-22 21:16:39.391  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.391  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.391  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.391  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.391  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.391  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.391  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.391  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.391  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.391  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.394  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.394  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403   919  1003 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.403  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.404  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.404  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.404  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-22 21:16:39.419   919   919 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1188  1188 D SearchTargetUtil:  query= size=15
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=brewers aaron ashby hunting,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=brewers aaron ashby hunting searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 7f31660d-792b-49b6-8294-7e8f646d23c0
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=chase sapphire reserve card,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=chase sapphire reserve card searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 4fbb39a1-7e5c-44eb-8f3e-b1d09715afb8
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.420  1118  1118 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-22 21:16:39.421   919   919 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-22 21:16:39.421   919   919 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-22 21:16:39.423  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=google messages rcs toggle removal,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=google messages rcs toggle removal searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 0f271f13-6cc4-40f6-ae22-e57d91dd5fe1
+12-22 21:16:39.423  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=russian ukraine war,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=russian ukraine war searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 905451b0-0ed0-41e1-a109-ae29447d9ba5
+12-22 21:16:39.423  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=rip successor dutton ranch,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=rip successor dutton ranch searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 9202893f-8d6d-4a82-9410-d928fa41e19d
+12-22 21:16:39.423  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=snow storm weather forecast,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=snow storm weather forecast searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 99f96c73-e05d-4517-9315-fdab3895af2f
+12-22 21:16:39.424  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=christmas eve full moon,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=christmas eve full moon searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: adae2eea-3d97-4af6-89e8-f7a0384a4bc9
+12-22 21:16:39.424  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=spacex starship flight 16 launch,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=spacex starship flight 16 launch searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 948eab8b-f988-4831-a701-ec25fec9b361
+12-22 21:16:39.424  1188  1188 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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
+12-22 21:16:39.424  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=uss gravely missile,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=uss gravely missile searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 27a7658e-f4b1-4f36-b206-903a0d30aa67
+12-22 21:16:39.424  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=indiana fever,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=indiana fever searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: fd006dd4-fef3-48aa-a94f-8fed8b21ee25
+12-22 21:16:39.425  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=the cruel way he loved me short drama,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=the cruel way he loved me short drama searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 701165ad-2960-4c4d-823b-7af0f2b6b46e
+12-22 21:16:39.425  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=dementia jab,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=dementia jab searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 682160af-5542-449c-bf1b-418c5f7c5abd
+12-22 21:16:39.425  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=skinny's tavern,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=skinny's tavern searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: dc45d121-50f6-464b-a321-20e050cc2872
+12-22 21:16:39.425  1188  1188 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=james webb little red dots,group_id=web44452,response_id=33f4de65-4396-4d82-b836-348932e279ee,support_query_builder=false,} searchAction=james webb little red dots searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 0b4862f9-5bb6-4e25-9ca7-4435f0cab531
+12-22 21:16:39.428   919   919 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-22 21:16:39.429  1534  5240 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:39.430   919   919 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-22 21:16:39.446  1534  5240 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:39.447  1686  1686 I EmojiSuperpacksManager: EmojiSuperpacksManager.triggerSync():374 triggerSync() : isBundled = false
+12-22 21:16:39.448  1686  1686 I EmojiSuperpacksManager: EmojiSuperpacksManager.triggerSync():374 triggerSync() : isBundled = false
+12-22 21:16:39.448  1686  2113 I SP      : Registering emoji.20190807, url: https://www.gstatic.com/android/keyboard/modelpack/emoji/20230201113008/superpacks_manifest.zip, constraints: m:*:*:*, flags: fg, requested: 20190807, current: -1
+12-22 21:16:39.448  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-22 21:16:39.449  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-22 21:16:39.450  1686  1686 I InputMethodEntryManager: InputMethodEntryManager$5.onFailure():869 Fail load entries [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-22 21:16:39.450  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-22 21:16:39.450  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-22 21:16:39.450  1686  1686 I InputMethodEntryManager: InputMethodEntryManager$5.onFailure():869 Fail load entries [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-22 21:16:39.451  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-22 21:16:39.451  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-22 21:16:39.451  1686  1686 I InputMethodEntryManager: InputMethodEntryManager$5.onFailure():869 Fail load entries [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-22 21:16:39.451  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-22 21:16:39.451  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-22 21:16:39.452  1686  1686 I InputMethodEntryManager: InputMethodEntryManager$5.onFailure():869 Fail load entries [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-22 21:16:39.452  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-22 21:16:39.452  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-22 21:16:39.453  1686  1686 I ClipboardDataHandler: ClipboardDataHandler.updateScreenshotsContentObserver():269 Disable the feature of handling screenshots in the clipboard.
+12-22 21:16:39.454  1686  1686 I InputMethodEntryManager: InputMethodEntryManager$5.onSuccess():845 Success load entries: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}], resetImplicitlyEnabledEntries=false
+12-22 21:16:39.455  1686  1686 I DictionarySuperpacksManager: DictionarySuperpacksManager$1.onEnabledInputMethodEntriesChanged():61 onEnabledInputMethodEntriesChanged
+12-22 21:16:39.461  5201  5201 I CarrierServices: [2] JibeService.onBind: JibeService: onBind in state STARTING, intent action = com.google.android.ims.rcs.engine.IRcsEngineTemporaryController
+12-22 21:16:39.464  1148  1486 D ImsResolver: maybeAddedImsService, packageName: com.google.android.apps.messaging
+12-22 21:16:39.466  1686  1686 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-22 21:16:39.468  1686  1686 I StyledKeyboardTheme: StyledKeyboardTheme.<init>():87 Pref: [], themeName: [silk:], darkMode: [false], cacheKey: [overlay_builtin_dynamic_color_light_base.binarypb:dynamic-light-fff0f0f3-ff76d1ff-ce191c6173d879ea127e4e40bfd70d3c]
+12-22 21:16:39.468  1686  1686 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-22 21:16:39.468  1686  1686 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-22 21:16:39.468  1686  1686 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-22 21:16:39.468  1686  1686 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-22 21:16:39.468  1686  1686 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-22 21:16:39.468  1686  1686 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1343 Apply keyboard theme: theme_border_bottom4dp_stylesheet_noshadow_gsans_pillkey_silkpopup_materiallight_phone_400_overlay_builtin_dynamic_color_light_base.binarypb:dynamic-light-fff0f0f3-ff76d1ff-ce191c6173d879ea127e4e40bfd70d3c_port
+12-22 21:16:39.471  1534  1614 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(16, com.google.android.platform.adservices) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-22 21:16:39.474  1686  1686 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-22 21:16:39.474  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-22 21:16:39.475  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-22 21:16:39.475  1686  1686 I InputMethodEntryManager: InputMethodEntryManager$5.onSuccess():845 Success load entries: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}], resetImplicitlyEnabledEntries=false
+12-22 21:16:39.475  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-22 21:16:39.476  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-22 21:16:39.476  1686  1686 I InputMethodEntryManager: InputMethodEntryManager$5.onSuccess():845 Success load entries: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}], resetImplicitlyEnabledEntries=false
+12-22 21:16:39.478  1686  2113 I SP      : Registering emoji.2023020111, url: https://www.gstatic.com/android/keyboard/modelpack/emoji/20230201113008/superpacks_manifest.zip, constraints: m:*:*:*, flags: fg, requested: 2023020111, current: -1
+12-22 21:16:39.478  1686  2113 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/modelpack/emoji/20230201113008/superpacks_manifest.zip to emoji-20190807.zip.fetched (constraints: m:b:u:l)
+12-22 21:16:39.480  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-22 21:16:39.481  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-22 21:16:39.481  1686  1686 I InputMethodEntryManager: InputMethodEntryManager$5.onSuccess():845 Success load entries: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}], resetImplicitlyEnabledEntries=false
+12-22 21:16:39.482  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-22 21:16:39.482  1686  1686 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-22 21:16:39.482  1686  1686 I InputMethodEntryManager: InputMethodEntryManager$5.onSuccess():845 Success load entries: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}], resetImplicitlyEnabledEntries=false
+12-22 21:16:39.483  1686  1686 I SuperDelight: SuperDelightManager.initializeDelightSuperpacks():340 initializeDelightSuperpacks()
+12-22 21:16:39.483  1686  1686 I SuperDelight: SuperDelightManager.getDelightMetadataUriAndVersion():1011 getDelightMetadataUriAndVersion(): Phenotype : 2023020919 : https://www.gstatic.com/android/keyboard/dictionarypack/Omei-normal/metadata.json
+12-22 21:16:39.483  1686  1686 I SuperDelight: SuperDelightAppsSuperpacksManager.initializeDelightAppsSuperpacks():92 initializeDelightAppsSuperpacks()
+12-22 21:16:39.489  4961  5010 I TestRunner: finished: doneFromNotification_countsAndClears(io.github.funnyhell.daymark.IntervalsModuleInstrumentedTest)

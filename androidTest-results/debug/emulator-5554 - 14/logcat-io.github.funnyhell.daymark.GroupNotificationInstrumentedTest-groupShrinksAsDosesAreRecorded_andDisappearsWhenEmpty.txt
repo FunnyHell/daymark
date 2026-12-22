@@ -1,0 +1,198 @@
+12-22 21:16:27.441  4961  5010 I TestRunner: started: groupShrinksAsDosesAreRecorded_andDisappearsWhenEmpty(io.github.funnyhell.daymark.GroupNotificationInstrumentedTest)
+12-22 21:16:27.456  4961  5010 I UiAutomation: Initialized for user 0 on display 0
+12-22 21:16:27.459  1777  2439 I A       : Successfully initialized all components
+12-22 21:16:27.480  1592  4091 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-22 21:16:27.502  1760  3042 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-22 21:16:27.507  1760  2121 I AiAiEcho: Predicting[0]:
+12-22 21:16:27.507  1760  2121 I AiAiEcho: EchoTargets:
+12-22 21:16:27.507  1760  2121 I AiAiEcho: Filtered by AiAi flag check:
+12-22 21:16:27.507  1760  2121 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-22 21:16:27.508  1760  2121 I AiAiEcho: Predicting[0]:
+12-22 21:16:27.508  1760  2121 I AiAiEcho: EchoTargets:
+12-22 21:16:27.508  1760  2121 I AiAiEcho: Filtered by AiAi flag check:
+12-22 21:16:27.508  1760  2121 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-22 21:16:27.508  1760  2121 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-22 21:16:27.508  1760  2121 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-22 21:16:27.515  1999  2407 I A       : Using proto config with mendel
+12-22 21:16:27.515  1999  2407 I A       : Using proto config with mendel
+12-22 21:16:27.515  1999  2407 I A       : Using proto config with mendel
+12-22 21:16:27.515  1999  2407 I A       : Using proto config with mendel
+12-22 21:16:27.515  1999  2407 I A       : Using proto config with mendel
+12-22 21:16:27.519  1999  2407 I A       : Using proto config with mendel
+12-22 21:16:27.519  1999  2407 I A       : Merging legacy hotword config map with new proto.
+12-22 21:16:27.519  1999  2407 I A       : Skipping. Expected model: 1 Found: 2
+12-22 21:16:27.519  1999  2407 I A       : Skipping. Expected model: 1 Found: 2
+12-22 21:16:27.519  1999  2407 I A       : Skipping. Expected model: 1 Found: 2
+12-22 21:16:27.519  1999  2407 I A       : Adding from config to map. Locale: ro-RO modelPrefix: okgoogle Location:b051c93dce7bb4dcb5d9ddcbbb2ca760Test isSpeakerIdSupported: false
+12-22 21:16:27.519  1999  2407 I A       : Skipping. Expected model: 1 Found: 2
+12-22 21:16:27.521  4961  5064 V UiAutomation: Init UiAutomation@26af2e6[id=1, displayId=0, flags=0]
+12-22 21:16:27.529  1999  2407 I A       : Using proto config with mendel
+12-22 21:16:27.530  1999  2407 I ModelDownloadController: Hotword model update tasks finished.
+12-22 21:16:27.537  4961  5010 I UiAutomationPermGranter: Attempting to grant android.permission.POST_NOTIFICATIONS to io.github.funnyhell.daymark.debug
+12-22 21:16:27.538  1999  2606 I MicroDetectionWorker: Initializing MicroDataManager InitializeType-2, isForced-true, isActivePhoneEnrollment-false isActiveGoogleHomeEnrollment-false
+12-22 21:16:27.539  1999  2606 I A       : Using proto config with mendel
+12-22 21:16:27.539  1999  2606 I A       : Using proto config with mendel
+12-22 21:16:27.542  1999  2411 I A       : Using proto config with mendel
+12-22 21:16:27.542  1999  2411 I A       : Merging legacy hotword config map with new proto.
+12-22 21:16:27.542  1999  2411 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-22 21:16:27.542  1999  2411 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-22 21:16:27.542  1999  2411 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-22 21:16:27.542  1999  2411 I A       : Skipping. Expected model: 2 Found: 1
+12-22 21:16:27.542  1999  2411 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-22 21:16:27.542  1999  2411 I MicroDataManager: Location for model with model type: 2 and locale: en-US, is : https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data
+12-22 21:16:27.542  1999  2411 I MicroModelsUtil: #getHotwordModel [locale: en-US, modelType: 2]
+12-22 21:16:27.550   919   919 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-22 21:16:27.574  1999  2410 I MicroModelsUtil: #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797974186710]
+12-22 21:16:27.577  1999  2508 I MicroDataManager: MicroDataManager InitializationTask. googleHotwordData is null: true, hotwordModel is null: false , sourceLocationOfCurrentHotwordModel https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data
+12-22 21:16:27.577  1999  2606 I A       : Using proto config with mendel
+12-22 21:16:27.577  1999  2606 I A       : Using proto config with mendel
+12-22 21:16:27.578  1999  2606 I A       : Using proto config with mendel
+12-22 21:16:27.578  1999  2606 I A       : Merging legacy hotword config map with new proto.
+12-22 21:16:27.578  1999  2606 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-22 21:16:27.578  1999  2606 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-22 21:16:27.578  1999  2606 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-22 21:16:27.578  1999  2606 I A       : Skipping. Expected model: 2 Found: 1
+12-22 21:16:27.578  1999  2606 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-22 21:16:27.579  1999  2606 I MicroDetectionState: Should stop hotword detection immediately - true
+12-22 21:16:27.579  1999  2606 I A       : Using proto config with mendel
+12-22 21:16:27.579  1999  2606 I A       : Using proto config with mendel
+12-22 21:16:27.612  1999  2407 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-22 21:16:27.612  1999  2407 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-22 21:16:27.637  1777  5030 D BluetoothHeadset: Proxy object connected
+12-22 21:16:27.641  1777  2439 I A       : Unsubscribed to apa or classic variant change.
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: Error locating SCO method
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: java.lang.NoSuchMethodException: android.bluetooth.BluetoothHeadset.startScoUsingVirtualVoiceCall [class android.bluetooth.BluetoothDevice]
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: 	at java.lang.Class.getMethod(Class.java:2937)
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: 	at java.lang.Class.getMethod(Class.java:2449)
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: 	at com.google.android.apps.gsa.speech.audio.a.l.<clinit>(PG:1)
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: 	at com.google.android.apps.gsa.speech.audio.a.i.onServiceConnected(PG:1)
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: 	at android.bluetooth.BluetoothProfileConnector$3.handleMessage(BluetoothProfileConnector.java:234)
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: 	at android.os.Looper.loop(Looper.java:294)
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: 	at java.lang.reflect.Method.invoke(Native Method)
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-22 21:16:27.647  1777  1777 E VS.BluetoothShim: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-22 21:16:27.669  1777  2439 I A       : [Memory] eligibility: StashEligibility{4}
+12-22 21:16:27.715  1777  4372 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-22 21:16:27.738  4961  5010 I DaymarkReminders: Next alarm at 2026-12-22T23:59:00Z (in 162 min, reminder=true)
+12-22 21:16:27.748   546   546 D CompatibilityChangeReporter: Compat change id reported: 170233598; UID 1000; state: ENABLED
+12-22 21:16:27.762  4961  5012 D WM-SystemJobScheduler: Scheduling work ID 7d46300d-40db-4a9f-b3d2-67d310085b31Job ID 2
+12-22 21:16:27.765  4961  5013 D WM-BrdcstRcvrCnstrntTrc: BatteryNotLowTracker: unregistering receiver
+12-22 21:16:27.797  4961  5007 D WM-GreedyScheduler: Cancelling work ID 7d46300d-40db-4a9f-b3d2-67d310085b31
+12-22 21:16:27.801  1534  1546 W System  : A resource failed to call end.
+12-22 21:16:27.818  1777  2430 I A       : No BT device
+12-22 21:16:27.819  2228  5065 D DownloadManager: [1] Starting
+12-22 21:16:27.873  4961  5013 D WM-NetworkStateTracker: Unregistering network callback
+12-22 21:16:27.897   487  5051 I GenericSource: start
+12-22 21:16:27.913  4961  5012 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=3a80a3a9-66f1-4f9c-9dda-7768a111410a, tags={ io.github.funnyhell.daymark.platform.work.MaintenanceWorker } ]
+12-22 21:16:27.929  4961  4961 D WM-Processor: Processor 3a80a3a9-66f1-4f9c-9dda-7768a111410a executed; reschedule = false
+12-22 21:16:27.930  4961  4961 D WM-SystemJobService: 3a80a3a9-66f1-4f9c-9dda-7768a111410a executed on JobScheduler
+12-22 21:16:27.951   487   974 D NuPlayerDriver: stop(0x77694a427890)
+12-22 21:16:27.951   919  5047 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-22 21:16:27.951   919  5047 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-22 21:16:27.951   487   974 D NuPlayerDriver: reset(0x77694a427890) at state 8
+12-22 21:16:27.963   487  5069 D CCodec  : allocate(c2.android.vorbis.decoder)
+12-22 21:16:27.994  4961  5010 I DaymarkReminders: Next alarm at 2026-12-22T23:59:00Z (in 162 min, reminder=true)
+12-22 21:16:28.006   487  5069 I CCodec  : setting up 'default' as default (vendor) store
+12-22 21:16:28.010   487  5069 I CCodec  : Created component [c2.android.vorbis.decoder]
+12-22 21:16:28.011   487  5069 D CCodecConfig: read media type: audio/vorbis
+12-22 21:16:28.012   487  5069 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-22 21:16:28.012   487  5069 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-22 21:16:28.012   487  5069 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-22 21:16:28.013   487  5069 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-22 21:16:28.013   487  5069 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-22 21:16:28.013   487  5069 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-22 21:16:28.013   487  5069 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-22 21:16:28.014   487  5069 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-22 21:16:28.014   487  5069 D CCodecConfig: c2 config diff is Dict {
+12-22 21:16:28.014   487  5069 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-22 21:16:28.014   487  5069 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+12-22 21:16:28.014   487  5069 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-22 21:16:28.014   487  5069 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+12-22 21:16:28.014   487  5069 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-22 21:16:28.014   487  5069 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-22 21:16:28.014   487  5069 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-22 21:16:28.014   487  5069 D CCodecConfig: }
+12-22 21:16:28.046   487  5069 D MediaCodec: flushMediametrics
+12-22 21:16:28.046   487  5069 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+12-22 21:16:28.046   487  5069 D CCodecConfig: no c2 equivalents for durationUs
+12-22 21:16:28.046   487  5069 D CCodecConfig: no c2 equivalents for csd-1
+12-22 21:16:28.046   487  5069 D CCodecConfig: no c2 equivalents for flags
+12-22 21:16:28.047   487  5069 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 70000
+12-22 21:16:28.048   487  5069 W Codec2Client: query -- param skipped: index = 1107298332.
+12-22 21:16:28.048   487  5069 D CCodec  : encoding statistics level = 0
+12-22 21:16:28.048   487  5069 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-22 21:16:28.048   487  5069 D CCodec  :   int32_t bitrate = 70000
+12-22 21:16:28.048   487  5069 D CCodec  :   int32_t channel-count = 1
+12-22 21:16:28.048   487  5069 D CCodec  :   int32_t max-input-size = 32768
+12-22 21:16:28.048   487  5069 D CCodec  :   string mime = "audio/vorbis"
+12-22 21:16:28.048   487  5069 D CCodec  :   int32_t sample-rate = 48000
+12-22 21:16:28.048   487  5069 D CCodec  : }
+12-22 21:16:28.048   487  5069 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-22 21:16:28.048   487  5069 D CCodec  :   int32_t channel-count = 1
+12-22 21:16:28.048   487  5069 D CCodec  :   string mime = "audio/raw"
+12-22 21:16:28.048   487  5069 D CCodec  :   int32_t sample-rate = 48000
+12-22 21:16:28.048   487  5069 D CCodec  :   int32_t channel-mask = 1
+12-22 21:16:28.048   487  5069 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-22 21:16:28.048   487  5069 D CCodec  : }
+12-22 21:16:28.049   487  5069 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-22 21:16:28.073   919   919 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-22 21:16:28.074   919   919 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-22 21:16:28.075  2228  5065 D TrafficStats: tagSocket(83) with statsTag=0xffffff01, statsUid=10132
+12-22 21:16:28.075   360  5075 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10128 0}
+12-22 21:16:28.075  3344  3367 D TrafficStats: tagSocket(113) with statsTag=0x1809, statsUid=-1
+12-22 21:16:28.080  3344  3367 D TrafficStats: tagSocket(113) with statsTag=0x1809, statsUid=-1
+12-22 21:16:28.081  3344  3367 D TrafficStats: tagSocket(113) with statsTag=0x1809, statsUid=-1
+12-22 21:16:28.094  4961  5012 D WM-GreedyScheduler: Cancelling work ID 3a80a3a9-66f1-4f9c-9dda-7768a111410a
+12-22 21:16:28.101   487  5069 I MediaCodec: MediaCodec will operate in async mode
+12-22 21:16:28.101   487  5068 D MediaCodec: keep callback message for reclaim
+12-22 21:16:28.103  4961  5012 D WM-SystemJobScheduler: Scheduling work ID 3a80a3a9-66f1-4f9c-9dda-7768a111410aJob ID 0
+12-22 21:16:28.105   487  5069 W Codec2Client: query -- param skipped: index = 1342179345.
+12-22 21:16:28.105   487  5069 W Codec2Client: query -- param skipped: index = 2415921170.
+12-22 21:16:28.105   487  5069 D C2Store : Using DMABUF Heaps
+12-22 21:16:28.105   487  5069 D CCodecBufferChannel: [c2.android.vorbis.decoder#981] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+12-22 21:16:28.106   546   984 D BufferPoolAccessor2.0: bufferpool2 0x7664623e4198 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/24 (fetch/transfer)
+12-22 21:16:28.106   546   984 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7664623e4198 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 24, 75% unfetched
+12-22 21:16:28.106   546   984 D BufferPoolAccessor2.0: bufferpool2 0x7664623d1058 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/18 (fetch/transfer)
+12-22 21:16:28.106   546   984 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7664623d1058 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 18, 67% unfetched
+12-22 21:16:28.106   546   984 D BufferPoolAccessor2.0: bufferpool2 0x7664623e3cf8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/26 (fetch/transfer)
+12-22 21:16:28.106   546   984 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7664623e3cf8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 26, 77% unfetched
+12-22 21:16:28.107   546   984 D BufferPoolAccessor2.0: bufferpool2 0x7664623e00d8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/24 (fetch/transfer)
+12-22 21:16:28.107   546   984 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7664623e00d8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 24, 75% unfetched
+12-22 21:16:28.107   546   984 D BufferPoolAccessor2.0: bufferpool2 0x7664623e5b08 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 7/34 (fetch/transfer)
+12-22 21:16:28.107   546   984 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7664623e5b08 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 34, 79% unfetched
+12-22 21:16:28.107   546   984 D BufferPoolAccessor2.0: bufferpool2 0x7664623e9728 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/34 (fetch/transfer)
+12-22 21:16:28.107   546   984 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7664623e9728 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 34, 85% unfetched
+12-22 21:16:28.107   919  1332 D BufferPoolAccessor2.0: bufferpool2 0x7664623a30f8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/38 (fetch/transfer)
+12-22 21:16:28.107   919  1332 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7664623a30f8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 38, 84% unfetched
+12-22 21:16:28.107   919  1332 D BufferPoolAccessor2.0: bufferpool2 0x7664623a5f38 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/36 (fetch/transfer)
+12-22 21:16:28.107   919  1332 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7664623a5f38 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 36, 83% unfetched
+12-22 21:16:28.107   919  1332 D BufferPoolAccessor2.0: bufferpool2 0x7664623a5ce8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/18 (fetch/transfer)
+12-22 21:16:28.108   919  1332 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7664623a5ce8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 18, 67% unfetched
+12-22 21:16:28.108   487  5069 I CCodecBufferChannel: [c2.android.vorbis.decoder#981] Created output block pool with allocatorID 16 => poolID 26 - OK
+12-22 21:16:28.109   487  5069 D CCodecBufferChannel: [c2.android.vorbis.decoder#981] Configured output block pool ids 26 => OK
+12-22 21:16:28.109   487  5069 I DMABUFHEAPS: Using DMA-BUF heap named: system
+12-22 21:16:28.111  3344  3367 W SystemServiceRegistry: No service published for: persistent_data_block
+12-22 21:16:28.111   494  5073 D SimpleC2Component: Using output block pool with poolID 26 => got 26 - 0
+12-22 21:16:28.130   487  5069 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-22 21:16:28.131   494   962 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-22 21:16:28.131   494   962 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x704ede41dce8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-22 21:16:28.131   487  5068 D MediaCodec: flushMediametrics
+12-22 21:16:28.136   487  5051 D NuPlayerDriver: notifyResetComplete(0x77694a427890)
+12-22 21:16:28.136   487   974 W AMessage: failed to post message as target looper for handler 0 is gone.
+12-22 21:16:28.140   546  1900 I MediaFocusControl: abandonAudioFocus() from uid/pid 10164/919 clientId=android.media.AudioManager@235396d
+12-22 21:16:28.143   360  5078 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10128 0}
+12-22 21:16:28.143   360  5079 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-22 21:16:28.148   360  5080 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-22 21:16:28.169   360  5079 I resolv  : res_nsend: used send_dg 91 terrno: 0
+12-22 21:16:28.170   360  5079 I resolv  : doQuery: rcode=0, ancount=2, return value=91
+12-22 21:16:28.177   360  5080 I resolv  : res_nsend: used send_dg 79 terrno: 0
+12-22 21:16:28.177   360  5080 I resolv  : doQuery: rcode=0, ancount=2, return value=79
+12-22 21:16:28.180  1534  2396 D TrafficStats: tagSocket(-1) with statsTag=0x30000407, statsUid=-1
+12-22 21:16:28.180  1534  2396 I TrafficStats: tagSocketFd(-1, 805307399, -1) failed with errno-9
+12-22 21:16:28.182  1534  2396 D TrafficStats: tagSocket(254) with statsTag=0x30000407, statsUid=-1
+12-22 21:16:28.189  4961  5010 I DaymarkReminders: Next alarm at 2026-12-22T23:59:00Z (in 162 min, reminder=true)
+12-22 21:16:28.246  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:01:00Z (in 164 min, reminder=false)
+12-22 21:16:28.248  4961  5010 I TestRunner: finished: groupShrinksAsDosesAreRecorded_andDisappearsWhenEmpty(io.github.funnyhell.daymark.GroupNotificationInstrumentedTest)

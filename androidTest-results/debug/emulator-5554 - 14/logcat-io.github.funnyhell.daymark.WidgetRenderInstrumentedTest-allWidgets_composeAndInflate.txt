@@ -1,0 +1,18 @@
+12-22 21:17:46.087  4961  5010 I TestRunner: started: allWidgets_composeAndInflate(io.github.funnyhell.daymark.WidgetRenderInstrumentedTest)
+12-22 21:17:46.106  1760  2121 I AiAiEcho: Predicting[0]:
+12-22 21:17:46.107  1760  2121 I AiAiEcho: EchoTargets:
+12-22 21:17:46.107  1760  2121 I AiAiEcho: Filtered by AiAi flag check:
+12-22 21:17:46.107  1760  2121 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-22 21:17:46.108  1760  2121 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-22 21:17:46.120   919   919 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-22 21:17:46.125   919  1048 V WallpaperService: Setting wallpaper dimming: 0
+12-22 21:17:46.136   919   919 D Tonal   : Tonal Palette - index: 4. Main color: ff343e65
+12-22 21:17:46.136   919   919 D Tonal   : Colors: ff0b0c16, ff141627, ff1d2138, ff272d4c, ff343e65, ff41477e, ff4e5597, ff8184a4, ff898cc3, ff9e9ecd, ffb7b6d9, ffd9d7eb, ffefeef7
+12-22 21:17:46.136   919   919 D Tonal   : Gradients:
+12-22 21:17:46.136   919   919 D Tonal   : 	Normal GradientColors(ff343e65, ff343e65)
+12-22 21:17:46.136   919   919 D Tonal   : 	Dark GradientColors(ff272d4c, ff272d4c)
+12-22 21:17:46.136   919   919 D Tonal   : 	Extra dark: GradientColors(ff1d2138, ff1d2138)
+12-22 21:17:46.150   919   919 D TileServices: Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.screen.ui.GrayscaleTileService}(0)
+12-22 21:17:50.498  5547  5547 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-22 21:17:51.733   919   919 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-22 21:17:52.237  4961  5010 I TestRunner: finished: allWidgets_composeAndInflate(io.github.funnyhell.daymark.WidgetRenderInstrumentedTest)

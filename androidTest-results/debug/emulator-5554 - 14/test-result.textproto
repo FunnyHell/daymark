@@ -1,0 +1,637 @@
+# proto-message: google.testing.platform.proto.api.core.TestSuiteResult
+# 2026-12-22T21:17:54.984248246Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 11
+  device {
+    id: "emulator-5554"
+    friendly_name: "primary"
+  }
+}
+test_status: PASSED
+test_result {
+  test_case {
+    test_class: "GroupNotificationInstrumentedTest"
+    test_package: "io.github.funnyhell.daymark"
+    test_method: "groupShrinksAsDosesAreRecorded_andDisappearsWhenEmpty"
+    start_time {
+      seconds: 1797974187
+      nanos: 686000000
+    }
+    end_time {
+      seconds: 1797974188
+      nanos: 470000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-io.github.funnyhell.daymark.GroupNotificationInstrumentedTest-groupShrinksAsDosesAreRecorded_andDisappearsWhenEmpty.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "HabitFlowInstrumentedTest"
+    test_package: "io.github.funnyhell.daymark"
+    test_method: "createHabitAndCompleteIt"
+    start_time {
+      seconds: 1797974188
+      nanos: 537000000
+    }
+    end_time {
+      seconds: 1797974198
+      nanos: 353000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-io.github.funnyhell.daymark.HabitFlowInstrumentedTest-createHabitAndCompleteIt.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "IntervalsModuleInstrumentedTest"
+    test_package: "io.github.funnyhell.daymark"
+    test_method: "doneFromNotification_countsAndClears"
+    start_time {
+      seconds: 1797974198
+      nanos: 435000000
+    }
+    end_time {
+      seconds: 1797974199
+      nanos: 694000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-io.github.funnyhell.daymark.IntervalsModuleInstrumentedTest-doneFromNotification_countsAndClears.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "NotificationActionInstrumentedTest"
+    test_package: "io.github.funnyhell.daymark"
+    test_method: "duplicatedTakenBroadcast_recordsOnceAndConsumesStockOnce"
+    start_time {
+      seconds: 1797974199
+      nanos: 697000000
+    }
+    end_time {
+      seconds: 1797974202
+      nanos: 977000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-io.github.funnyhell.daymark.NotificationActionInstrumentedTest-duplicatedTakenBroadcast_recordsOnceAndConsumesStockOnce.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "SnoozeInstrumentedTest"
+    test_package: "io.github.funnyhell.daymark"
+    test_method: "snoozeAllFromNotification_setsTheAlarmForTheSnoozeEnd"
+    start_time {
+      seconds: 1797974203
+      nanos: 14000000
+    }
+    end_time {
+      seconds: 1797974204
+      nanos: 23000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-io.github.funnyhell.daymark.SnoozeInstrumentedTest-snoozeAllFromNotification_setsTheAlarmForTheSnoozeEnd.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "SnoozeInstrumentedTest"
+    test_package: "io.github.funnyhell.daymark"
+    test_method: "reminderIsShownAgainWhenTheSnoozeEnds"
+    start_time {
+      seconds: 1797974204
+      nanos: 28000000
+    }
+    end_time {
+      seconds: 1797974207
+      nanos: 553000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-io.github.funnyhell.daymark.SnoozeInstrumentedTest-reminderIsShownAgainWhenTheSnoozeEnds.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "SnoozeInstrumentedTest"
+    test_package: "io.github.funnyhell.daymark"
+    test_method: "skipAllFromGroupNotification_skipsEveryDose"
+    start_time {
+      seconds: 1797974207
+      nanos: 555000000
+    }
+    end_time {
+      seconds: 1797974208
+      nanos: 59000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-io.github.funnyhell.daymark.SnoozeInstrumentedTest-skipAllFromGroupNotification_skipsEveryDose.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WidgetHostInstrumentedTest"
+    test_package: "io.github.funnyhell.daymark"
+    test_method: "everyWidget_composesAndInflatesInRussian"
+    start_time {
+      seconds: 1797974208
+      nanos: 73000000
+    }
+    end_time {
+      seconds: 1797974226
+      nanos: 311000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-io.github.funnyhell.daymark.WidgetHostInstrumentedTest-everyWidget_composesAndInflatesInRussian.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WidgetHostInstrumentedTest"
+    test_package: "io.github.funnyhell.daymark"
+    test_method: "everyWidget_isDrawnForABoundWidgetId"
+    start_time {
+      seconds: 1797974226
+      nanos: 338000000
+    }
+    end_time {
+      seconds: 1797974266
+      nanos: 265000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-io.github.funnyhell.daymark.WidgetHostInstrumentedTest-everyWidget_isDrawnForABoundWidgetId.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WidgetRenderInstrumentedTest"
+    test_package: "io.github.funnyhell.daymark"
+    test_method: "allWidgets_composeAndInflate"
+    start_time {
+      seconds: 1797974266
+      nanos: 294000000
+    }
+    end_time {
+      seconds: 1797974272
+      nanos: 444000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-io.github.funnyhell.daymark.WidgetRenderInstrumentedTest-allWidgets_composeAndInflate.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WidgetRenderInstrumentedTest"
+    test_package: "io.github.funnyhell.daymark"
+    test_method: "weekWidget_drawsSampleHabits"
+    start_time {
+      seconds: 1797974272
+      nanos: 446000000
+    }
+    end_time {
+      seconds: 1797974273
+      nanos: 352000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/logcat-io.github.funnyhell.daymark.WidgetRenderInstrumentedTest-weekWidget_drawsSampleHabits.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "/home/runner/work/daymark/daymark/app/build/outputs/androidTest-results/connected/debug/emulator-5554 - 14/testlog/test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

@@ -1,0 +1,36 @@
+12-22 21:17:52.239  4961  5010 I TestRunner: started: weekWidget_drawsSampleHabits(io.github.funnyhell.daymark.WidgetRenderInstrumentedTest)
+12-22 21:17:52.257  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:01:00Z (in 163 min, reminder=false)
+12-22 21:17:52.283  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:01:00Z (in 163 min, reminder=false)
+12-22 21:17:52.300  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:01:00Z (in 163 min, reminder=false)
+12-22 21:17:52.328  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:01:00Z (in 163 min, reminder=false)
+12-22 21:17:52.364  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:01:00Z (in 163 min, reminder=false)
+12-22 21:17:52.395  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:01:00Z (in 163 min, reminder=false)
+12-22 21:17:52.426  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:01:00Z (in 163 min, reminder=false)
+12-22 21:17:53.059  1794  2246 W MediaProvider: isAppCloneUserPair for user 0: false
+12-22 21:17:53.060  1794  2246 W MediaProvider: isAppCloneUserPair for user 0: false
+12-22 21:17:53.061  1794  2246 W MediaProvider: isAppCloneUserPair for user 0: false
+12-22 21:17:53.100  5547  5611 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 179 [CONTEXT service_id=218 ]
+12-22 21:17:53.106  5547  5611 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 14 uptime_millis: 14 exec_start_elapsed_seconds: 179 [CONTEXT service_id=218 ]
+12-22 21:17:53.108  5547  6256 V NFC     : this device does not have NFC support
+12-22 21:17:53.109  5547  6256 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-22 21:17:53.109  5547  6256 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-22 21:17:53.109  5547  6256 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-22 21:17:53.109  5547  6256 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 21:17:53.109  5547  6256 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-22 21:17:53.109  5547  6256 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-22 21:17:53.109  5547  6256 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-22 21:17:53.109  5547  6256 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-22 21:17:53.109  5547  6256 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-22 21:17:53.109  5547  6256 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-22 21:17:53.109  5547  6256 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-22 21:17:53.109  5547  6256 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-22 21:17:53.109  5547  6256 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 21:17:53.109  5547  6256 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-22 21:17:53.115  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:01:00Z (in 163 min, reminder=false)
+12-22 21:17:53.119  5547  5611 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 179 [CONTEXT service_id=218 ]
+12-22 21:17:53.120  5547  5611 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:9 result: 3 elapsed_millis: 13 uptime_millis: 13 exec_start_elapsed_seconds: 179 [CONTEXT service_id=218 ]
+12-22 21:17:53.137  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:01:00Z (in 163 min, reminder=false)
+12-22 21:17:53.140  5547  5611 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService started execution. cause:5 exec_start_elapsed_seconds: 179 [CONTEXT service_id=218 ]
+12-22 21:17:53.142  5628  5693 I ChimeraConfigurator: Starting update, reason: 1 urgentFeatures:
+12-22 21:17:53.159  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:01:00Z (in 163 min, reminder=false)
+12-22 21:17:53.159  4961  5010 I TestRunner: finished: weekWidget_drawsSampleHabits(io.github.funnyhell.daymark.WidgetRenderInstrumentedTest)

@@ -1,0 +1,133 @@
+12-22 21:16:47.346  4961  5010 I TestRunner: started: skipAllFromGroupNotification_skipsEveryDose(io.github.funnyhell.daymark.SnoozeInstrumentedTest)
+12-22 21:16:47.349  4961  5010 I UiAutomationPermGranter: Permission: android.permission.POST_NOTIFICATIONS is already granted!
+12-22 21:16:47.350  4529  4645 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.surveys#com.google.android.apps.messaging
+12-22 21:16:47.356  1592  5328 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-22 21:16:47.357  4529  4667 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@3e47aaf
+12-22 21:16:47.366  4529  4529 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.messaging.auto#com.google.android.apps.messaging which doesn't use ProcessStable flags.
+12-22 21:16:47.400  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:00:00Z (in 163 min, reminder=true)
+12-22 21:16:47.415  1534  4145 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:47.422  1534  4145 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:47.427  1592  5328 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-22 21:16:47.427  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:00:00Z (in 163 min, reminder=true)
+12-22 21:16:47.435  1534  4145 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:47.448  1592  5328 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-22 21:16:47.458   360   360 I netd    : tetherGetStats() -> {[]} <0.51ms>
+12-22 21:16:47.468  1999  2750 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-22 21:16:47.471  1999  1999 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 359 seconds.
+12-22 21:16:47.472   360   360 I netd    : bandwidthSetGlobalAlert(2097152) <0.12ms>
+12-22 21:16:47.488  1592  5328 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-22 21:16:47.503  1592  5328 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-22 21:16:47.504  1592  5328 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-22 21:16:47.507  1534  5285 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:47.512  1534  5285 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:47.515  1999  3064 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-22 21:16:47.516  1534  5285 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:47.529  1534  5291 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-22 21:16:47.529  1534  5291 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-22 21:16:47.530  1534  5291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-22 21:16:47.530  1534  5291 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-22 21:16:47.532  1534  5291 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-22 21:16:47.533  1534  5291 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-22 21:16:47.534  1592  5328 I Icing   : Indexing done com.google.android.gms-apps
+12-22 21:16:47.536  1592  5328 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-22 21:16:47.536  1534  5291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-22 21:16:47.537  1999  3064 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-22 21:16:47.543  1534  5291 I NamespaceManager: Package 1 name not found! Using module version.
+12-22 21:16:47.544  1592  5328 I Icing   : Indexing done com.google.android.gms-apps
+12-22 21:16:47.553  1534  1544 I .gms.persistent: Background young concurrent copying GC freed 475953(20MB) AllocSpace objects, 28(1328KB) LOS objects, 42% free, 23MB/40MB, paused 100us,44us total 367.040ms
+12-22 21:16:47.570  4529  4982 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-22 21:16:47.573  4529  4640 I BuglePhenotype: onReceive for bugle package [CONTEXT package_name="com.google.android.apps.messaging#com.google.android.apps.messaging" ]
+12-22 21:16:47.574  4529  4667 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@59b86c0
+12-22 21:16:47.576  4529  4529 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.messaging#com.google.android.apps.messaging which doesn't use ProcessStable flags.
+12-22 21:16:47.581  4529  4640 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@39068e
+12-22 21:16:47.582  4529  4645 I BugleRcsProvisioning: RcsProvisioningTrigger: Schedule provisioning on system binding.
+12-22 21:16:47.582  4529  4645 I BugleRcsProvisioning: scheduleProvisioning using legacy code path
+12-22 21:16:47.583  4529  4645 W BugleRcsEngine: [55] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+12-22 21:16:47.584  4529  4645 I BugleRcsProvisioning: RcsProvisioningTrigger: DR is active, initializing DR provisioning. DUAL_REG
+12-22 21:16:47.585  4529  4640 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.rcsprovisioning.RcsProvisioningBroadcastReceiver@5fb2b5
+12-22 21:16:47.585  4529  4982 W BugleRcsEngine: [70] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+12-22 21:16:47.586  4529  4982 I BugleRcsEngine: [70] zzm.run: Skipping provisioning scheduling since RCS is disabled
+12-22 21:16:47.592  1592  5328 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-22 21:16:47.593  1592  5328 I Icing   : Indexing done com.google.android.gms-apps
+12-22 21:16:47.608  1534  3971 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:47.626  1534  3971 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:47.627  1534  3971 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:47.645  4961  5117 I DaymarkReminders: Next alarm at 2026-12-23T00:00:00Z (in 163 min, reminder=true)
+12-22 21:16:47.647  1534  5241 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:47.647  4961  5117 I DaymarkActions: Group action io.github.funnyhell.daymark.action.MED_SKIP_ALL: [Recorded(eventId=1b8e5476-8044-4166-86b7-4ea42aa989b2, insufficientStock=false, becameLow=false), Recorded(eventId=76d83650-029a-46f1-abd4-83664fffdb7a, insufficientStock=false, becameLow=false)]
+12-22 21:16:47.649  4378  4378 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.smartsetup#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-22 21:16:47.651  4378  4378 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.assistant.ampactions#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-22 21:16:47.652  4378  4378 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.search.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-22 21:16:47.653  4378  4378 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.pronunciationlearning#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-22 21:16:47.674  1534  5241 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:47.676  1534  4452 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-22 21:16:47.676  1534  4452 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-22 21:16:47.676  1534  4452 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-22 21:16:47.677  1534  4452 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-22 21:16:47.677  1534  4452 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-22 21:16:47.679  1534  4452 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-22 21:16:47.679  1534  4452 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-22 21:16:47.680  1534  4452 I NamespaceManager: Package 1 name not found! Using module version.
+12-22 21:16:47.682  1534  5241 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 21:16:47.715  1534  1615 W BpBinder: Large outgoing transaction of 323704 bytes, interface descriptor , code 4
+12-22 21:16:47.727  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-22 21:16:47.731  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-22 21:16:47.734  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-22 21:16:47.735  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-22 21:16:47.738  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-22 21:16:47.739  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-22 21:16:47.739  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-22 21:16:47.739  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-22 21:16:47.739  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-22 21:16:47.739  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-22 21:16:47.741  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-22 21:16:47.743  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-22 21:16:47.743  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-22 21:16:47.743  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-22 21:16:47.747  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-22 21:16:47.748  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-22 21:16:47.749  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-22 21:16:47.751  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-22 21:16:47.751  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-22 21:16:47.752  1999  2406 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-22 21:16:47.752  1999  2406 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-22 21:16:47.754  1999  2406 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-22 21:16:47.756  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:00:00Z (in 163 min, reminder=true)
+12-22 21:16:47.784  1999  2407 I A       : Refusing EXCLUSIVE task 24, it is already pending. Try again in 337 seconds.
+12-22 21:16:47.786  1999  3064 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-22 21:16:47.787  1999  2411 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-22 21:16:47.787  1999  2411 I FedAssExpListener: Successfully processed experiments changed.
+12-22 21:16:47.787  1999  2410 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-22 21:16:47.790  1999  2407 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-22 21:16:47.792  1534  4452 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-22 21:16:47.792  1534  4452 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-22 21:16:47.792  1534  4452 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-22 21:16:47.792  1534  4452 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-22 21:16:47.792  1534  4452 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-22 21:16:47.794  1534  4452 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-22 21:16:47.795  1534  4452 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-22 21:16:47.796  1534  4452 I NamespaceManager: Package 1 name not found! Using module version.
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-22 21:16:47.799  1999  2407 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-22 21:16:47.816  1592  2510 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-22 21:16:47.821  1592  3043 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-22 21:16:47.823  1592  5328 W Icing   : No valid account for uploading user actions
+12-22 21:16:47.858  4961  5010 I DaymarkReminders: Next alarm at 2026-12-23T00:01:00Z (in 164 min, reminder=false)
+12-22 21:16:47.860  4961  5010 I TestRunner: finished: skipAllFromGroupNotification_skipsEveryDose(io.github.funnyhell.daymark.SnoozeInstrumentedTest)

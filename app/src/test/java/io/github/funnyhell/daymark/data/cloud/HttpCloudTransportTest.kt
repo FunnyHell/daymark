@@ -121,6 +121,21 @@ class HttpCloudTransportTest {
     }
 
     @Test
+    fun downloadAsksIfNoneMatchAndReadsNotModified() = runTest {
+        val l = link
+        handler = { it.reply(304, "", mapOf("ETag" to "\"7\"")) }
+        val d = HttpCloudTransport().download(l, knownRevision = 7)
+        assertEquals("\"7\"", seen.last().third["if-none-match"])
+        assertTrue(d.notModified)
+        assertEquals(7L, d.revision)
+        assertNull(d.data)
+
+        handler = { it.reply(200, "blob", mapOf("ETag" to "\"8\"")) }
+        HttpCloudTransport().download(l)
+        assertFalse(seen.last().third.containsKey("if-none-match"))
+    }
+
+    @Test
     fun uploadSendsIfMatchAndSeparatesConflictFromErrors() = runTest {
         val l = link
         handler = { it.reply(200, """{"revision":4}""", mapOf("ETag" to "\"4\"")) }

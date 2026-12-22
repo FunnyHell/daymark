@@ -19,6 +19,7 @@ import java.time.ZoneOffset
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
@@ -98,5 +99,19 @@ class SyncRepositoryTest {
             assertEquals(9.0, InventoryRules.stock(data.adjustments), 0.0)
             assertEquals(1, data.events.count { it.isActive && it.type == MedicationEventType.TAKEN })
         }
+    }
+
+    @Test
+    fun fingerprintIgnoresTheTimeAndFollowsTheData() = runBlocking {
+        val h = phone.habits.create(draft("Read"))
+        val before = phone.sync.fingerprint()
+        time.current = time.current.plusSeconds(3600) // a later export of the same data
+        assertEquals(before, phone.sync.fingerprint())
+        phone.habits.completeIfIncomplete(h)
+        assertNotEquals(before, phone.sync.fingerprint())
+        // the other device, after merging, has the same data and therefore the same fingerprint
+        tablet.sync.applyRemote(phone.sync.payload())
+        phone.sync.applyRemote(tablet.sync.payload())
+        assertEquals(phone.sync.fingerprint(), tablet.sync.fingerprint())
     }
 }

@@ -25,6 +25,13 @@ class SyncRepository(
     suspend fun payload(): ByteArray =
         BackupCodec.encode(backup.snapshot(), readSettings(), time.now(), appVersion).toByteArray(Charsets.UTF_8)
 
+    /** SHA-256 of what [payload] would contain, without the export time: the same data gives the same value. */
+    suspend fun fingerprint(): String {
+        val text = BackupCodec.encode(backup.snapshot(), readSettings(), java.time.Instant.EPOCH, appVersion)
+        return java.security.MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+    }
+
     /**
      * Validates the other device's records completely, then merges them in one transaction (a failure leaves the
      * data unchanged). Returns the number of records that changed on this device.

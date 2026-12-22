@@ -11,7 +11,10 @@ import androidx.work.WorkerParameters
 import io.github.funnyhell.daymark.container
 import java.util.concurrent.TimeUnit
 
-/** Background cloud sync a few times a day, only with a network connection. Does nothing when cloud sync is off. */
+/**
+ * Background cloud sync every 30 minutes, with a network and not on a low battery. Does nothing when cloud sync is
+ * off. An idle round is one small "not modified" request; Doze still groups these runs into its maintenance windows.
+ */
 class CloudSyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         applicationContext.container.cloud.syncIfEnabled()
@@ -21,12 +24,19 @@ class CloudSyncWorker(context: Context, params: WorkerParameters) : CoroutineWor
 
     companion object {
         private const val NAME = "daymark-cloud-sync"
+        const val INTERVAL_MINUTES = 30L
 
         fun schedule(context: Context) {
-            val request = PeriodicWorkRequestBuilder<CloudSyncWorker>(6, TimeUnit.HOURS)
-                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+            val request = PeriodicWorkRequestBuilder<CloudSyncWorker>(INTERVAL_MINUTES, TimeUnit.MINUTES)
+                .setConstraints(
+                    Constraints.Builder()
+                        .setRequiredNetworkType(NetworkType.CONNECTED)
+                        .setRequiresBatteryNotLow(true)
+                        .build(),
+                )
                 .build()
-            WorkManager.getInstance(context).enqueueUniquePeriodicWork(NAME, ExistingPeriodicWorkPolicy.KEEP, request)
+            // UPDATE: installs that scheduled the old 6-hour period switch to the new one without losing the job.
+            WorkManager.getInstance(context).enqueueUniquePeriodicWork(NAME, ExistingPeriodicWorkPolicy.UPDATE, request)
         }
     }
 }

@@ -7,6 +7,7 @@ import io.github.funnyhell.daymark.data.cloud.CloudException
 import io.github.funnyhell.daymark.data.cloud.CloudLink
 import io.github.funnyhell.daymark.data.cloud.CloudLocal
 import io.github.funnyhell.daymark.data.cloud.CloudSyncEngine
+import io.github.funnyhell.daymark.data.cloud.CloudSyncMark
 import io.github.funnyhell.daymark.data.cloud.CloudTransport
 import io.github.funnyhell.daymark.data.sync.SyncRepository
 import io.github.funnyhell.daymark.domain.common.TimeSource
@@ -34,7 +35,8 @@ sealed interface CloudStatus {
  * - when the user asks for it,
  * - a little after the data changed on this device (several edits in a row become one sync),
  * - when the app comes to the foreground and the last sync is old,
- * - and every few hours in the background ([CloudSyncWorker]).
+ * - and every 30 minutes in the background ([CloudSyncWorker]); a round with nothing new on either side is one
+ *   small "not modified" request (see [CloudSyncEngine]).
  * A failed automatic sync is not retried in a loop: the next trigger tries again and the screen shows the reason.
  */
 class CloudSyncCoordinator(
@@ -50,6 +52,7 @@ class CloudSyncCoordinator(
         transport,
         object : CloudLocal {
             override suspend fun payload() = repository.payload()
+            override suspend fun fingerprint() = repository.fingerprint()
             override suspend fun applyRemote(bytes: ByteArray) = repository.applyRemote(bytes)
         },
     )
@@ -89,12 +92,14 @@ class CloudSyncCoordinator(
 
     /** Runs one sync now and reports the outcome in [status]. Does nothing when cloud sync is not set up. */
     suspend fun syncNow() = lock.withLock {
-        val link = store.current().link ?: return@withLock
+        val current = store.current()
+        val link = current.link ?: return@withLock
         syncing = true
         _status.value = CloudStatus.Working
         try {
-            val result = engine.sync(link)
-            store.markSuccess(time.now(), result.revision)
+            val mark = current.lastRevision?.let { rev -> current.lastFingerprint?.let { CloudSyncMark(rev, it) } }
+            val result = engine.sync(link, mark)
+            store.markSuccess(time.now(), result.revision, result.fingerprint)
             _status.value = CloudStatus.Done(result.changes)
         } catch (e: CancellationException) {
             _status.value = CloudStatus.Idle

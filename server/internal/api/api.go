@@ -3,7 +3,7 @@
 //	GET    /healthz          liveness
 //	GET    /v1/info          server name, version, API version, size limit
 //	POST   /v1/accounts      create an account -> {accountId, token}
-//	GET    /v1/snapshot      download the encrypted snapshot (204 before the first upload)
+//	GET    /v1/snapshot      download the encrypted snapshot (204 before the first upload, 304 for If-None-Match: "<revision>")
 //	PUT    /v1/snapshot      upload; If-Match: "<revision>" is required (compare-and-swap)
 //	DELETE /v1/account       delete the account and its data
 //
@@ -164,6 +164,11 @@ func (s *Server) getSnapshot(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("ETag", etag(snap.Revision))
 	w.Header().Set("X-Daymark-Updated", snap.UpdatedAt.Format(time.RFC3339))
+	// The device already has this revision: answer without the body, so an idle background sync stays tiny.
+	if r.Header.Get("If-None-Match") == etag(snap.Revision) {
+		w.WriteHeader(http.StatusNotModified)
+		return
+	}
 	if snap.Data == nil {
 		w.WriteHeader(http.StatusNoContent)
 		return

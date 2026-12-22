@@ -2,9 +2,9 @@
 
 
 
-\*\*Status:\*\* Initial architecture proposal  
+\*\*Status:\*\* Implemented in 0.1.0 (see section 16 for the as-built structure)  
 
-\*\*Last updated:\*\* Initial project setup
+\*\*Last updated:\*\* 2026-10-24
 
 
 
@@ -742,9 +742,21 @@ For phone-to-watch communication, evaluate the Wear OS Data Layer API when a Wea
 
 
 
-For phone-to-tablet synchronization, evaluate direct local-network or nearby-device communication separately. Do not introduce a cloud backend without explicit approval.
+For phone-to-tablet synchronization, evaluate direct local-network or nearby-device communication separately. A cloud backend is limited to the optional end-to-end encrypted snapshot server of ADR-044 (`server/`); anything beyond that needs explicit approval.
 
 
+
+### 13.1 As built: phone/tablet sync over the local network (ADR-030)
+
+- `data/sync/SyncMerger` — pure, order-independent merge of two snapshots (unit-tested for symmetry and idempotency). Habits and medications with their schedule versions, doses and pause intervals are taken from the device that changed them last (`updatedAt`); events and inventory adjustments are unioned by stable id, voids propagate, and two "taken/skipped" records for one dose keep the earliest (the later "taken" gets one stock reversal with a deterministic id). Deletions are recorded in `deleted_records` (schema v2) and win.
+- `data/sync/SyncProtocol` — one TCP exchange; each side sends its whole data set (backup JSON, gzip) encrypted with AES-GCM under a key derived from a six-digit code (PBKDF2). Wrong code → rejected, nothing applied.
+- `data/sync/SyncRepository` — payload = backup encoding; apply = validate with the backup codec, then merge and replace inside one transaction. Settings are not synced.
+- `platform/sync/LocalSyncNetwork` — DNS-SD announce/discover (`_daymark-sync._tcp`), local IPv4 address for manual entry.
+- UI: Settings → Sync devices. One device shows a code; the other picks it from "Nearby devices" (or types IP:port) and enters the code. Both devices merge.
+
+Pairing (ADR-033): the first exchange uses the code and hands out a shared 256-bit key; later exchanges use it. `platform/sync/SyncCoordinator` listens and discovers while the app is in the foreground and syncs with paired devices automatically when both are open; nothing runs in the background, and there is no cloud component.
+
+Backups (ADR-034): `platform/backup/AutoBackup` writes a daily file into a user-chosen folder (document tree) and keeps the newest seven; importing can merge (via `SyncRepository.applyRemote`) or replace.
 
 \## 14. Testing architecture
 
@@ -814,3 +826,68 @@ If a different architecture or library would materially improve the implementati
 
 Do not rewrite the architecture based on speculation. Prefer evidence from implementation, tests, platform documentation, and actual device behavior.
 
+
+
+## 16. As-built structure (0.1.0)
+
+A single Android application module (`:app`), package `io.github.funnyhell.daymark`. Packages by responsibility:
+
+```text
+app/src/main/java/io/github/funnyhell/daymark/
+  DaymarkApplication.kt   process start: container, channels, maintenance work, first reminder check
+  AppContainer.kt         manual DI; also the DataChangeListener that refreshes reminders, notifications, widgets
+  MainActivity.kt         single activity, Compose content
+  domain/                 pure Kotlin (java.time only, no Android imports) — unit-tested on the JVM
+    common/               LifecycleStatus, PauseInterval, TimeSource, IdGenerator, quantity rounding
+    habit/                models, HabitEvaluator (day states, weeks, streaks, rates, clean runs), draft validation
+    medication/           models, OccurrenceRules, ActionRules, InventoryRules, draft validation
+    reminder/             ReminderPlanner (which reminders exist, catch-up window)
+    stats/                HabitStatistics, MedicationStatistics
+  data/
+    db/                   Room entities, DAOs, converters, mappers, DaymarkDatabase (schema v1, exported to app/schemas)
+    repo/                 HabitRepository, MedicationRepository (transactions, idempotency), SettingsRepository (DataStore)
+    backup/               versioned JSON format, BackupCodec (validation), BackupRepository (replace-all import)
+  platform/
+    notifications/        Notifier (channels, private lock-screen versions), NotificationActionReceiver
+    reminders/            ReminderEngine (single alarm), ReminderAlarmReceiver, SystemEventReceiver
+    work/                 MaintenanceWorker (6-hourly WorkManager safety net)
+    widgets/              Glance widgets (habits, medications, today, progress, calendar, streak, week), ActionCallbacks, WidgetUpdater
+  ui/                     Compose screens and ViewModels: today, habits, medications, history, settings, onboarding
+```
+
+### Data flow
+
+1. Screens observe repository `Flow`s (Room is the single source of truth) through ViewModels; derived state is computed with the domain classes on `Dispatchers.Default`.
+2. Every write goes through a repository method. Multi-row writes (dose + inventory, schedule versions, import) run in `withTransaction`.
+3. After a committed write the repository calls `DataChangeListener` (the `AppContainer`), which cancels notifications that no longer apply, posts a low-stock notification if a threshold was crossed, re-arms the reminder alarm and updates widgets.
+4. Notifications and widget buttons call the same repository methods with `ActionSource.NOTIFICATION` / `WIDGET`.
+
+### Database tables (version 1)
+
+`habits`, `habit_schedules` (versioned), `habit_events` (voidable), `pauses` (habit and medication pause/archive intervals), `medications`, `medication_schedules` (versioned), `scheduled_doses`, `medication_events` (voidable; TAKEN, SKIPPED, SNOOZED), `inventory_adjustments` (ledger; unique `event_id`+`type`). IDs are random UUID strings. Dates are ISO text, times `HH:mm`, instants epoch milliseconds.
+
+The exact rules are recorded in `docs/DECISIONS.md` ADR-011 to ADR-022.
+
+## Feature modules (ADR-039)
+
+```
+module/        DaymarkModule contract, ModuleRegistry, HomeLayout
+modules/
+  habits/      HabitsModule: tab, screens, Home section
+  medications/ MedicationsModule: tab, screens, Home section
+  breaks/      BreaksModule: rules, own DataStore, reminders, notification actions, Home section, settings
+ui/home/       Home screen (sections of enabled modules, earlier days) and its editor
+```
+
+The shell (`ui/DaymarkRoot`) builds the bottom bar from Home, the tabs of enabled modules, History and Settings, and registers the screens of all modules. `ReminderEngine` merges module reminders into its single alarm. Contributor guide: docs/MODULES.md.
+
+## 16. Cloud sync (ADR-044)
+
+```
+phone A ──encrypt(AES-GCM, key on devices)──► server: snapshot.bin + revision ◄── phone B
+   download → SyncRepository.applyRemote (SyncMerger) → upload If-Match: "<revision>"   (412 → repeat, ≤ 5 times)
+```
+
+- App: `data/cloud` (`CloudLink` link format and address rules, `CloudCrypto`, `CloudTransport` + `HttpCloudTransport`, `CloudSyncEngine`, `CloudAccountStore`), `platform/cloud` (`CloudSyncCoordinator` triggers and status, `CloudSyncWorker`), `ui/sync/CloudSyncScreen`.
+- Server: `server/internal/store` (one directory per account, atomic file writes, token stored as a hash), `server/internal/api` (HTTP, limits), `server/cmd/daymark-server`. Operation: docs/DEPLOY.md.
+- The merge logic stays on the device and is shared with Wi-Fi sync; the server has no knowledge of habits or medications.

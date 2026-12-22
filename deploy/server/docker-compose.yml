@@ -1,0 +1,66 @@
+# Production setup of the Daymark sync server. No source code is needed on the server: the image is built by
+# GitHub Actions on every push to the main branch and published to ghcr.io.
+#
+#   daymark  - the sync server (encrypted snapshots, one per account)
+#   updater  - every 5 min pulls a newer image and recreates the container only if there is one
+#   caddy    - optional HTTPS with an automatic certificate:  docker compose --profile tls up -d
+#              (needs DOMAIN in .env and ports 80/443 open to the Internet)
+name: daymark
+
+services:
+  daymark:
+    image: ghcr.io/${GH_OWNER:?set GH_OWNER in .env}/daymark-server:${DAYMARK_TAG:-latest}
+    container_name: daymark-server
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      LISTEN: ":8080"
+    volumes:
+      - ./data:/data                 # accounts and snapshots - back this folder up
+    ports:
+      - "${BIND_ADDRESS:-0.0.0.0}:${PORT:-8080}:8080"   # with caddy: BIND_ADDRESS=127.0.0.1
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  updater:
+    image: docker:27-cli
+    container_name: daymark-updater
+    restart: unless-stopped
+    # the same absolute path inside and outside, so ./data in this file still means the host folder;
+    # DEPLOY_DIR and DOCKER_AUTH are written into .env by setup.sh
+    working_dir: ${DEPLOY_DIR:?run setup.sh first}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${DEPLOY_DIR}:${DEPLOY_DIR}
+      - ${DOCKER_AUTH:?run setup.sh first}:/root/.docker/config.json:ro   # ghcr.io login (only for a private image)
+    entrypoint:
+      - sh
+      - -c
+      - |
+        # `up -d` recreates the server only when the pulled image is actually newer
+        while true; do
+          docker compose pull -q daymark && docker compose up -d daymark 2>&1 | grep -i recreat && \
+            echo "$$(date) updated to a new image" && docker image prune -f >/dev/null
+          sleep 300
+        done
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "2" }
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: daymark-caddy
+    profiles: ["tls"]
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env to use the tls profile}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-data:/data
+    depends_on: [daymark]

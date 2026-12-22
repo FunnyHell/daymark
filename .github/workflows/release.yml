@@ -1,0 +1,201 @@
+# On every push to the main branch (main, or master while the repository still uses it):
+#   1. the server image is tested and published to ghcr.io/<owner>/daymark-server
+#      as :latest, :<version> and :sha-<commit>;  the server's updater container picks :latest up within ~5 minutes;
+#   2. the Android app is tested and built, and a GitHub Release v<version> with the APK is created.
+# <version> = the number in the VERSION file + the run number (0.2 -> 0.2.37), so every push gets its own version
+# and Android sees every APK as an update (versionCode = run number, signed with the same key as before).
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions), all optional:
+#   DEBUG_KEYSTORE_BASE64   the signing key of the app (see docs/DEPLOY.md); without it the key kept in the Actions cache is used
+#   DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY, DEPLOY_PATH, DEPLOY_PORT   update the server at once over SSH instead of waiting for its updater
+name: release
+
+on:
+  push:
+    branches: [main, master]
+    paths-ignore: ["docs/**", "README.md", "CLAUDE.md"]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      owner: ${{ steps.v.outputs.owner }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          base=$(tr -d ' \n\r' < VERSION)
+          echo "version=${base}.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+          echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+  server-image:
+    name: Server image
+    needs: meta
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+      - run: go vet ./... && go test -race -count=1 ./...
+        working-directory: server
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: server
+          push: true
+          tags: |
+            ghcr.io/${{ needs.meta.outputs.owner }}/daymark-server:latest
+            ghcr.io/${{ needs.meta.outputs.owner }}/daymark-server:${{ needs.meta.outputs.version }}
+            ghcr.io/${{ needs.meta.outputs.owner }}/daymark-server:sha-${{ github.sha }}
+          build-args: |
+            APP_VERSION=${{ needs.meta.outputs.version }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ needs.meta.outputs.version }}
+          cache-from: type=gha,scope=server
+          cache-to: type=gha,mode=max,scope=server
+
+  android:
+    name: Android APK
+    needs: meta
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      apk: ${{ steps.apk.outputs.name }}
+    env:
+      DAYMARK_VERSION_NAME: ${{ needs.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Persistent signing key (cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: daymark-debug-keystore-v1
+
+      - name: Signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          # The same logic as android.yml: every build must be signed with one key, or Android refuses the update.
+          mkdir -p ~/.android
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > ~/.android/debug.keystore
+            echo "Signing key: repository secret"
+          elif [ -f ~/.android/debug.keystore ]; then
+            echo "Signing key: cached"
+          else
+            echo "::error::No signing key: set DEBUG_KEYSTORE_BASE64 (docs/DEPLOY.md). A new random key would make this APK impossible to install over the existing app."
+            exit 1
+          fi
+          echo "DAYMARK_DEBUG_KEYSTORE=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
+
+      - name: Unit and Robolectric tests
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Build the APK
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Check the APK is signed with the app's key
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          ACTUAL=$("$BT/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | grep -m1 'certificate SHA-256 digest' | sed 's/.*: //')
+          EXPECTED=$(tr -d ' \n:' < app/signing-cert.sha256 | tr 'A-F' 'a-f')
+          echo "APK certificate SHA-256: $ACTUAL"
+          [ "$ACTUAL" = "$EXPECTED" ] || { echo "::error::The APK is signed with a different key; it would not install as an update"; exit 1; }
+
+      - name: Name the APK
+        id: apk
+        run: |
+          name="daymark-${DAYMARK_VERSION_NAME}.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$name"
+          sha256sum "$name" > "$name.sha256"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: |
+            daymark-*.apk
+            daymark-*.apk.sha256
+
+  release:
+    name: GitHub Release
+    needs: [meta, server-image, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      VERSION: ${{ needs.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-apk
+      - name: Create the release
+        run: |
+          prev=$(git tag --list 'v*' --sort=-v:refname | head -1)
+          {
+            echo "Daymark ${VERSION}"
+            echo
+            echo "- Android: \`${{ needs.android.outputs.apk }}\` (installs over the previous version)"
+            echo "- Server image: \`ghcr.io/${{ needs.meta.outputs.owner }}/daymark-server:${VERSION}\` (also \`:latest\`)"
+            echo
+            echo "Changes:"
+            if [ -n "$prev" ]; then git log --no-merges --format='- %s' "$prev"..HEAD; else git log --no-merges --format='- %s' -20; fi
+          } > notes.md
+          gh release create "v${VERSION}" daymark-*.apk daymark-*.apk.sha256 \
+            --target "$GITHUB_SHA" --title "Daymark ${VERSION}" --notes-file notes.md --latest
+
+  deploy:
+    name: Deploy over SSH (optional)
+    needs: [meta, server-image]
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+      DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+    steps:
+      - name: Update the server now
+        run: |
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_SSH_KEY" ]; then
+            echo "DEPLOY_* not set: the server's updater container installs the new image within about 5 minutes."
+            exit 0
+          fi
+          install -m 600 /dev/null ~/.deploy_key
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.deploy_key
+          ssh -i ~/.deploy_key -p "${DEPLOY_PORT:-22}" -o StrictHostKeyChecking=accept-new \
+              "${DEPLOY_USER:-root}@$DEPLOY_HOST" \
+              "cd '${DEPLOY_PATH:-/opt/daymark}' && docker compose pull -q daymark && docker compose up -d daymark"
+          rm -f ~/.deploy_key
